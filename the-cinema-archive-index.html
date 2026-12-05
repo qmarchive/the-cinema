@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="THE CINEMA ARCHIVE — A personal film archive exploring cinema, filmmaking, directors and film quotes.">
+  <title>THE CINEMA ARCHIVE — A Personal Film Archive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080b18;
+      --bg-soft: #0d1224;
+      --panel: #0d1427;
+      --panel-raised: #121a30;
+      --ink: #edf5ff;
+      --muted: #9aa9c2;
+      --line: rgba(111, 218, 255, .42);
+      --line-soft: rgba(111, 218, 255, .2);
+      --cyan: #64eaff;
+      --pink: #ff55ce;
+      --violet: #a78bfa;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --mono: "DM Mono", monospace;
+      --page: 1440px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 10%, rgba(71, 45, 147, .23), transparent 33%),
+        radial-gradient(ellipse at 90% 35%, rgba(0, 169, 220, .12), transparent 28%),
+        linear-gradient(180deg, #080b18 0%, #0a1020 58%, #080b18 100%);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .10;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgba(173, 220, 255, .2) 4px
+      );
+      mix-blend-mode: screen;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .shell { width: min(var(--page), calc(100% - 42px)); margin: 0 auto; }
+    .mono {
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Window frame and masthead */
+    .window-bar {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      background: rgba(10, 15, 31, .94);
+      gap: 12px;
+    }
+    .window-brand, .window-meta, .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .window-brand { color: #dcecff; font: 11px var(--mono); letter-spacing: .04em; }
+    .pixel {
+      width: 10px; height: 10px; display: inline-block;
+      background: var(--cyan); box-shadow: 15px 0 var(--pink);
+      margin-right: 12px;
+    }
+    .window-meta { color: #d0d9e9; font: 10px var(--mono); letter-spacing: .05em; }
+    .window-controls span {
+      width: 20px; height: 18px; border: 1px solid var(--cyan);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--cyan); font: 12px var(--mono);
+    }
+    .window-controls span:last-child { color: var(--pink); border-color: var(--pink); }
+
+    .masthead {
+      min-height: 176px;
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.05fr 1.1fr .58fr;
+      align-items: center;
+      gap: 28px;
+      padding: 22px 30px;
+      background: linear-gradient(100deg, rgba(13, 18, 39, .96), rgba(10, 15, 31, .8));
+      position: relative;
+      overflow: hidden;
+    }
+    .masthead::after {
+      content: "";
+      position: absolute;
+      width: 340px; height: 170px;
+      left: 12%; bottom: -130px;
+      border: 1px solid rgba(255, 85, 206, .65);
+      border-radius: 50%;
+      transform: rotate(-12deg);
+      box-shadow: 0 0 20px rgba(255, 85, 206, .16);
+      pointer-events: none;
+    }
+    .logo {
+      font: italic 600 clamp(34px, 5vw, 68px)/.82 var(--sans);
+      letter-spacing: -.08em;
+      text-transform: uppercase;
+      transform: skewX(-7deg);
+      text-shadow: 0 0 18px rgba(100, 234, 255, .28);
+      position: relative;
+      z-index: 1;
+    }
+    .logo span { display: block; }
+    .logo span:nth-child(2) {
+      color: var(--pink);
+      padding-left: 16px;
+      text-shadow: 0 0 18px rgba(255, 85, 206, .5);
+    }
+    .logo span:nth-child(3) { color: #eaf5ff; }
+    .masthead-image {
+      height: 112px;
+      border: 1px solid rgba(100, 234, 255, .42);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 22px rgba(100, 234, 255, .12);
+    }
+    .masthead-image img { filter: saturate(1.2) contrast(1.08); }
+    .masthead-image::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(0, 218, 255, .2), rgba(255, 50, 180, .22));
+      mix-blend-mode: screen;
+    }
+    .masthead-description {
+      border-left: 1px solid var(--line-soft);
+      padding-left: 24px;
+      color: #d3dfef;
+      font: 11px/1.7 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .barcode {
+      width: 118px; height: 19px; margin-top: 13px;
+      background: repeating-linear-gradient(90deg, #e8f6ff 0 2px, transparent 2px 4px, #e8f6ff 4px 5px, transparent 5px 8px);
+      opacity: .8;
+    }
+
+    /* Navigation */
+    .navigation {
+      border: 1px solid var(--line);
+      border-top: 0;
+      background: rgba(14, 19, 39, .96);
+    }
+    .nav-inner { display: flex; align-items: stretch; justify-content: space-between; gap: 14px; }
+    .nav-links { display: flex; flex: 1; align-items: stretch; }
+    .nav-links a {
+      min-height: 48px;
+      display: flex; align-items: center;
+      padding: 0 19px;
+      color: #dbe8f7;
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .035em;
+      border-right: 1px solid rgba(100, 234, 255, .09);
+      transition: color .2s, background .2s, box-shadow .2s;
+      white-space: nowrap;
+    }
+    .nav-links a b { color: var(--pink); font-weight: 400; margin-right: 9px; }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--pink);
+      background: rgba(255, 85, 206, .09);
+      box-shadow: inset 0 -3px 0 var(--pink);
+    }
+    .search-link {
+      display: flex; align-items: center; gap: 18px;
+      align-self: center;
+      border: 1px solid var(--line);
+      padding: 8px 11px;
+      color: #c5d7e9;
+      font: 10px var(--mono);
+      min-width: 190px;
+      justify-content: space-between;
+      margin: 0 12px;
+    }
+    .search-link span:last-child { color: var(--cyan); font-size: 16px; }
+
+    /* Common panels */
+    .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(13, 20, 39, .96), rgba(8, 13, 28, .96));
+      box-shadow: 0 0 16px rgba(100, 234, 255, .08);
+      min-width: 0;
+    }
+    .panel-title {
+      min-height: 29px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 9px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(100, 234, 255, .055);
+      color: var(--cyan);
+      font: 11px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .panel-title strong { color: var(--pink); font-weight: 500; }
+    .panel-controls { display: flex; gap: 5px; }
+    .panel-controls i {
+      width: 13px; height: 12px; display: block;
+      border: 1px solid var(--cyan);
+    }
+    .panel-controls i:last-child { border-color: var(--pink); }
+
+    /* Featured essay + quote console */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.8fr) minmax(260px, 1fr);
+      gap: 13px;
+      margin-top: 28px;
+    }
+    .featured-panel { border-color: rgba(255, 85, 206, .72); box-shadow: 0 0 18px rgba(255, 85, 206, .12); }
+    .featured-panel .panel-title { color: var(--pink); background: rgba(255, 85, 206, .08); border-color: rgba(255, 85, 206, .45); }
+    .featured-content {
+      display: grid;
+      grid-template-columns: 1.35fr .9fr;
+      gap: 24px;
+      padding: 15px;
+      align-items: center;
+    }
+    .featured-image {
+      aspect-ratio: 1.55 / 1;
+      min-height: 230px;
+      overflow: hidden;
+      border: 1px solid rgba(100, 234, 255, .32);
+      position: relative;
+    }
+    .featured-image img { filter: saturate(1.18) contrast(1.08); transition: transform .5s ease; }
+    .featured-image:hover img { transform: scale(1.035); }
+    .featured-image::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(0, 210, 255, .12), rgba(255, 65, 180, .16));
+      mix-blend-mode: screen; pointer-events: none;
+    }
+    .featured-copy { padding: 4px 8px 4px 0; }
+    .feature-number { margin-bottom: 19px; color: var(--cyan); }
+    .featured-copy h1 {
+      font: italic 500 clamp(30px, 3.2vw, 48px)/1.04 var(--serif);
+      letter-spacing: -.04em;
+      margin: 0 0 15px;
+      color: #f0f5ff;
+    }
+    .film-data { color: var(--cyan); margin: 0 0 5px; }
+    .director-data { color: var(--muted); margin: 0 0 17px; }
+    .featured-copy p.description {
+      color: #d0d9e8; font: 13px/1.75 var(--serif);
+      margin: 0 0 20px; max-width: 370px;
+    }
+    .action-link {
+      display: inline-flex; align-items: center; gap: 11px;
+      color: var(--pink); border-bottom: 1px solid var(--pink);
+      padding-bottom: 5px; font: 11px var(--mono); text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .action-link:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    .quote-panel { border-color: rgba(255, 85, 206, .72); box-shadow: 0 0 18px rgba(255, 85, 206, .10); }
+    .quote-panel .panel-title { color: var(--pink); background: rgba(255, 85, 206, .08); border-color: rgba(255, 85, 206, .45); }
+    .quote-body { padding: 17px 15px 12px; min-height: 178px; display: flex; flex-direction: column; justify-content: center; }
+    .quote-mark { color: var(--pink); font: 30px var(--serif); line-height: .7; }
+    .quote-text {
+      color: #f1f3ff; font: italic 500 clamp(18px, 1.7vw, 23px)/1.35 var(--serif);
+      text-align: center; margin: 7px 0 14px;
+    }
+    .quote-attribution { color: var(--cyan); text-align: center; }
+    .quote-list { border-top: 1px solid var(--line-soft); padding: 7px 9px 10px; }
+    .quote-list-label { margin: 0 0 6px 4px; color: var(--muted); }
+    .film-choice {
+      width: 100%; border: 0; border-bottom: 1px solid rgba(100, 234, 255, .09);
+      padding: 8px 8px; background: transparent; color: #dce8f6;
+      display: flex; justify-content: space-between; gap: 8px; align-items: center;
+      text-align: left; cursor: pointer; font: 10px var(--mono);
+      transition: background .18s, color .18s;
+    }
+    .film-choice:hover { color: var(--cyan); }
+    .film-choice[aria-pressed="true"] { color: #100d20; background: var(--pink); }
+    .film-choice small { font: 9px var(--mono); opacity: .78; white-space: nowrap; }
+
+    /* Lower content */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .essay-list { padding: 4px 12px 12px; }
+    .essay-row {
+      display: grid; grid-template-columns: 122px 1fr; gap: 14px;
+      align-items: center; padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .essay-thumb { aspect-ratio: 1.55 / 1; overflow: hidden; border: 1px solid rgba(100, 234, 255, .25); }
+    .essay-thumb img { filter: saturate(.9) contrast(1.08); }
+    .essay-row h2 { font: 500 17px/1.2 var(--serif); margin: 0 0 7px; }
+    .essay-row:hover h2 { color: var(--cyan); }
+    .essay-row .mono { font-size: 9px; }
+    .all-essays { margin: 13px 2px 0; }
+    .film-index-content { padding: 14px; }
+    .film-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .film-card { min-width: 0; }
+    .poster { aspect-ratio: 3 / 4; border: 1px solid rgba(100, 234, 255, .35); overflow: hidden; position: relative; }
+    .poster img { filter: saturate(1.05) contrast(1.06); transition: transform .35s ease; }
+    .film-card:hover .poster img { transform: scale(1.04); }
+    .film-card .number { position: absolute; top: 7px; left: 7px; padding: 4px 6px; color: #080b18; background: var(--cyan); font: 9px var(--mono); }
+    .film-card h3 { font: 500 14px/1.2 var(--serif); margin: 8px 0 4px; }
+    .film-card p { margin: 0; font-size: 8px; }
+
+    /* Closing banner and footer */
+    .closing-banner {
+      display: grid; grid-template-columns: 1fr 1.15fr;
+      margin-top: 20px; border: 1px solid var(--line);
+      min-height: 112px; overflow: hidden;
+      background: var(--panel);
+    }
+    .city-image { min-height: 112px; overflow: hidden; position: relative; }
+    .city-image img { filter: saturate(1.25) contrast(1.05); }
+    .city-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(8,11,24,.5)); }
+    .closing-quote { display: flex; align-items: center; padding: 18px 28px; gap: 18px; }
+    .closing-quote .slash { color: var(--pink); font: italic 56px var(--serif); }
+    .closing-quote blockquote { margin: 0; font: italic 500 20px/1.35 var(--serif); color: #e8edff; }
+    footer {
+      min-height: 48px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; border-bottom: 1px solid var(--cyan); padding: 14px 0 20px;
+    }
+    .footer-brand { color: var(--cyan); }
+    .footer-links { text-align: right; }
+
+    @media (max-width: 980px) {
+      .masthead { grid-template-columns: .9fr 1.1fr; }
+      .masthead-description { display: none; }
+      .nav-inner { display: block; }
+      .nav-links { overflow-x: auto; }
+      .nav-links a { padding: 0 13px; }
+      .search-link { display: none; }
+      .hero-grid { grid-template-columns: minmax(0, 2fr) minmax(235px, .9fr); }
+      .featured-content { grid-template-columns: 1.1fr .9fr; gap: 16px; }
+      .essay-row { grid-template-columns: 94px 1fr; }
+    }
+    @media (max-width: 700px) {
+      .shell { width: calc(100% - 24px); }
+      .window-meta { display: none; }
+      .masthead { grid-template-columns: 1fr; gap: 17px; padding: 20px; }
+      .logo { font-size: 48px; }
+      .masthead-image { height: 105px; }
+      .nav-links a { min-height: 44px; font-size: 9px; padding: 0 11px; }
+      .hero-grid, .lower-grid { grid-template-columns: 1fr; }
+      .hero-grid { margin-top: 18px; }
+      .featured-content { grid-template-columns: 1fr; }
+      .featured-image { min-height: 0; aspect-ratio: 16 / 9; }
+      .featured-copy { padding: 4px 2px 8px; }
+      .quote-body { min-height: 145px; }
+      .film-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .essay-row { grid-template-columns: 104px 1fr; }
+      .closing-banner { grid-template-columns: 1fr; }
+      .city-image { min-height: 105px; }
+      .closing-quote { padding: 15px 18px; }
+      .closing-quote blockquote { font-size: 17px; }
+      footer { align-items: flex-start; flex-direction: column; }
+      .footer-links { text-align: left; }
+    }
+    @media (max-width: 390px) {
+      .nav-links a { padding: 0 9px; font-size: 8px; }
+      .essay-row { grid-template-columns: 82px 1fr; gap: 10px; }
+      .essay-row h2 { font-size: 15px; }
+      .film-card h3 { font-size: 12px; }
+      .film-card p { font-size: 7px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <div class="window-bar">
+      <div class="window-brand"><span class="pixel"></span>THE CINEMA ARCHIVE&nbsp; v1.0</div>
+      <div class="window-meta">A PERSONAL FILM ARCHIVE&nbsp; // &nbsp;EST. 2026</div>
+      <div class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
+    </div>
+
+    <header class="masthead">
+      <a class="logo" href="./" aria-label="THE CINEMA ARCHIVE — Trang chủ">
+        <span>THE</span><span>CINEMA</span><span>ARCHIVE</span>
+      </a>
+      <div class="masthead-image">
+        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200&q=88" alt="Thành phố về đêm với ánh sáng xanh tím">
+      </div>
+      <div class="masthead-description">
+        A personal archive<br>
+        of film essays,<br>
+        filmmaking, directors<br>
+        and cinematic notes.
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <nav class="navigation" aria-label="Điều hướng chính">
+      <div class="nav-inner">
+        <div class="nav-links">
+          <a class="active" href="criticism/"><b>[01]</b> Essays</a>
+          <a href="filmmaking/"><b>[02]</b> Filmmaking</a>
+          <a href="directors/"><b>[03]</b> Directors</a>
+          <a href="films/"><b>[04]</b> Film Index</a>
+          <a href="film-quotes/"><b>[05]</b> Film Quotes</a>
+        </div>
+        <a class="search-link" href="criticism/" aria-label="Tìm kiếm bài viết"><span>SEARCH...</span><span>⌕</span></a>
+      </div>
+    </nav>
+
+    <main>
+      <div class="hero-grid">
+        <section class="panel featured-panel" aria-labelledby="featured-title">
+          <div class="panel-title"><strong>▶ &nbsp;FEATURED ESSAY</strong><span class="panel-controls" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="featured-content">
+            <a class="featured-image" href="criticism/blade-runner-2049.html">
+              <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400&q=90" alt="Thành phố tương lai trong sắc xanh và tím, gợi không khí Blade Runner 2049">
+            </a>
+            <div class="featured-copy">
+              <div class="mono feature-number">NO. 001 / FEATURED</div>
+              <h1 id="featured-title">Kiến trúc<br>của sự cô độc</h1>
+              <p class="mono film-data">BLADE RUNNER 2049 (2017)</p>
+              <p class="mono director-data">DENIS VILLENEUVE</p>
+              <p class="description">Một phân tích về cách bộ phim kiến tạo không gian, bản ngã và cảm giác tồn tại trong một thế giới hậu nhân loại.</p>
+              <a class="action-link" href="criticism/blade-runner-2049.html">Read essay <span>→</span></a>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel quote-panel" aria-label="Film quotes">
+          <div class="panel-title"><strong>▶ &nbsp;FILM QUOTES</strong><span class="panel-controls" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="quote-body" aria-live="polite">
+            <div class="quote-mark">「</div>
+            <blockquote class="quote-text" id="quoteText">“All those moments will be lost in time, like tears in rain.”</blockquote>
+            <div class="mono quote-attribution" id="quoteAttribution">— BLADE RUNNER 2049 (2017)</div>
+          </div>
+          <div class="quote-list">
+            <p class="mono quote-list-label">SELECT A FILM</p>
+            <button class="film-choice" type="button" data-film="blade" aria-pressed="true"><span>Blade Runner 2049</span><small>2017</small></button>
+            <button class="film-choice" type="button" data-film="mood" aria-pressed="false"><span>In the Mood for Love</span><small>2000</small></button>
+            <button class="film-choice" type="button" data-film="her" aria-pressed="false"><span>Her</span><small>2013</small></button>
+            <button class="film-choice" type="button" data-film="budapest" aria-pressed="false"><span>The Grand Budapest Hotel</span><small>2014</small></button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="lower-grid">
+        <section class="panel" aria-labelledby="latest-title">
+          <div class="panel-title"><span id="latest-title">▶ &nbsp;LATEST ESSAYS</span><span class="panel-controls" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="essay-list">
+            <a class="essay-row" href="filmmaking/">
+              <div class="essay-thumb"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=85" alt="Không gian rạp chiếu phim"></div>
+              <div><h2>Ánh sáng như một nhân vật</h2><p class="mono">FILMMAKING · 15 MIN · COMING SOON</p></div>
+            </a>
+            <a class="essay-row" href="criticism/">
+              <div class="essay-thumb"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=85" alt="Ánh sáng chiếu qua khung hình điện ảnh"></div>
+              <div><h2>Sức mạnh của sự tĩnh lặng trong điện ảnh</h2><p class="mono">CRITICISM · 12 MIN · COMING SOON</p></div>
+            </a>
+            <a class="essay-row" href="directors/">
+              <div class="essay-thumb"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500&q=85" alt="Cảnh quan mang sắc thái điện ảnh"></div>
+              <div><h2>Wong Kar-wai: Những mảnh ký ức rời rạc</h2><p class="mono">DIRECTORS · 18 MIN · COMING SOON</p></div>
+            </a>
+            <a class="action-link all-essays" href="criticism/">View all essays <span>→</span></a>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="film-index-title">
+          <div class="panel-title"><span id="film-index-title">▶ &nbsp;FILM INDEX / SELECTED</span><span class="panel-controls" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="film-index-content">
+            <div class="film-grid">
+              <a class="film-card" href="criticism/blade-runner-2049.html">
+                <div class="poster"><span class="number">001</span><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=600&q=85" alt="Poster phong cách điện ảnh cho Blade Runner 2049"></div>
+                <h3>Blade Runner 2049</h3><p class="mono">2017 / DENIS VILLENEUVE</p>
+              </a>
+              <a class="film-card" href="films/">
+                <div class="poster"><span class="number">002</span><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600&q=85" alt="Hình ảnh thành phố về đêm"></div>
+                <h3>In the Mood for Love</h3><p class="mono">2000 / WONG KAR-WAI</p>
+              </a>
+              <a class="film-card" href="films/">
+                <div class="poster"><span class="number">003</span><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=85" alt="Chân dung mang phong cách điện ảnh"></div>
+                <h3>Her</h3><p class="mono">2013 / SPIKE JONZE</p>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="closing-banner" aria-label="Ghi chú về điện ảnh">
+        <div class="city-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000&q=85" alt="Đường chân trời thành phố về đêm"></div>
+        <div class="closing-quote">
+          <span class="slash">/</span>
+          <blockquote>“Điện ảnh, với tôi, là một cách để lưu giữ những cảm xúc đã từng chạm đến mình.”</blockquote>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div><div class="mono footer-brand">THE CINEMA ARCHIVE &nbsp; // &nbsp; EST. 2026</div></div>
+      <div class="mono footer-links">FILM ESSAYS &nbsp; / &nbsp; FILMMAKING &nbsp; / &nbsp; DIRECTORS &nbsp; / &nbsp; FILM QUOTES</div>
+    </footer>
+  </div>
+
+  <script>
+    const quoteLibrary = {
+      blade: {
+        quote: "“All those moments will be lost in time, like tears in rain.”",
+        attribution: "— BLADE RUNNER 2049 (2017)"
+      },
+      mood: {
+        quote: "“We won't be like them.”",
+        attribution: "— IN THE MOOD FOR LOVE (2000)"
+      },
+      her: {
+        quote: "“Sometimes I think I have felt everything I'm ever gonna feel.”",
+        attribution: "— HER (2013)"
+      },
+      budapest: {
+        quote: "“There are still faint glimmers of civilization left in this barbaric slaughterhouse that was once known as humanity.”",
+        attribution: "— THE GRAND BUDAPEST HOTEL (2014)"
+      }
+    };
+
+    const quoteText = document.getElementById("quoteText");
+    const quoteAttribution = document.getElementById("quoteAttribution");
+    const filmButtons = document.querySelectorAll(".film-choice");
+
+    filmButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedFilm = quoteLibrary[button.dataset.film];
+        if (!selectedFilm) return;
+
+        quoteText.textContent = selectedFilm.quote;
+        quoteAttribution.textContent = selectedFilm.attribution;
+
+        filmButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
