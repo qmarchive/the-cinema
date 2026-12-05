@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="THE CINEMA ARCHIVE — A personal film archive exploring cinema, filmmaking, directors and film quotes.">
+  <title>THE CINEMA ARCHIVE — A Personal Film Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="shell">
+  <div class="window-bar">
+    <div class="window-brand"><span class="pixel"></span>THE CINEMA ARCHIVE&nbsp; v1.0</div>
+    <div class="window-meta">A PERSONAL FILM ARCHIVE&nbsp; // &nbsp;EST. 2026</div>
+    <div class="window-controls">
+      <button type="button" data-window-action="minimize" aria-label="Minimize">_</button>
+      <button type="button" data-window-action="maximize" aria-label="Maximize">□</button>
+      <button type="button" class="close-control" data-window-action="close" aria-label="Hide">×</button>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <a class="logo" href="./" aria-label="THE CINEMA ARCHIVE"><span>THE</span><span>CINEMA</span><span>ARCHIVE</span></a>
+    <div class="masthead-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200&q=88" alt="Thành phố về đêm với ánh sáng xanh tím"></div>
+    <div class="masthead-description">A personal archive<br>of film essays,<br>filmmaking, directors<br>and cinematic notes.<div class="barcode"></div></div>
+  </header>
+
+  <nav class="navigation" aria-label="Điều hướng chính">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a class="active" href="essays/"><b>[01]</b> Essays</a>
+        <a href="filmmaking/"><b>[02]</b> Filmmaking</a>
+        <a href="directors/"><b>[03]</b> Directors</a>
+        <a href="films/"><b>[04]</b> Film Index</a>
+        <a href="film-quotes/"><b>[05]</b> Film Quotes</a>
+      </div>
+      <form class="search-link" id="siteSearchForm" role="search">
+        <input id="siteSearch" type="search" placeholder="SEARCH..." aria-label="Search films and essays" autocomplete="off">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero-grid">
+      <section class="panel featured-panel" aria-labelledby="featured-title" data-window="featured">
+        <div class="panel-title"><strong>▶ &nbsp;FEATURED ESSAY</strong><span class="panel-controls">
+          <button type="button" data-panel-action="minimize" aria-label="Minimize panel">_</button>
+          <button type="button" data-panel-action="maximize" aria-label="Maximize panel">□</button>
+          <button type="button" class="close-control" data-panel-action="close" aria-label="Hide panel">×</button>
+        </span></div>
+        <div class="panel-content featured-content">
+          <a class="featured-image" href="essays/blade-runner-2049.html"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400&q=90" alt="Thành phố về đêm gợi không khí Blade Runner 2049"></a>
+          <div class="featured-copy">
+            <div class="mono feature-number">NO. 001 / FEATURED</div>
+            <h1 id="featured-title">Kiến trúc<br>của sự cô độc</h1>
+            <p class="mono film-data">BLADE RUNNER 2049 (2017)</p>
+            <p class="mono director-data">DENIS VILLENEUVE</p>
+            <p class="description">Một phân tích về cách bộ phim kiến tạo không gian, bản ngã và cảm giác tồn tại trong một thế giới hậu nhân loại.</p>
+            <a class="action-link" href="essays/blade-runner-2049.html">Read essay <span>→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel quote-panel" aria-label="Film quotes" data-window="quotes">
+        <div class="panel-title"><strong>▶ &nbsp;FILM QUOTES</strong><span class="panel-controls">
+          <button type="button" data-panel-action="minimize" aria-label="Minimize panel">_</button>
+          <button type="button" data-panel-action="maximize" aria-label="Maximize panel">□</button>
+          <button type="button" class="close-control" data-panel-action="close" aria-label="Hide panel">×</button>
+        </span></div>
+        <div class="panel-content">
+          <div class="quote-body" aria-live="polite">
+            <div class="quote-mark">「</div>
+            <blockquote class="quote-text" id="quoteText">“All those moments will be lost in time, like tears in rain.”</blockquote>
+            <div class="mono quote-attribution" id="quoteAttribution">— BLADE RUNNER 2049 (2017)</div>
+          </div>
+          <div class="quote-list">
+            <p class="mono quote-list-label">SELECT A FILM</p>
+            <div class="film-choice-scroll">
+              <button class="film-choice" type="button" data-film="blade" aria-pressed="true"><span>Blade Runner 2049</span><small>2017</small></button>
+              <button class="film-choice" type="button" data-film="mood" aria-pressed="false"><span>In the Mood for Love</span><small>2000</small></button>
+              <button class="film-choice" type="button" data-film="her" aria-pressed="false"><span>Her</span><small>2013</small></button>
+              <button class="film-choice" type="button" data-film="budapest" aria-pressed="false"><span>The Grand Budapest Hotel</span><small>2014</small></button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="lower-grid">
+      <section class="panel" aria-labelledby="latest-title" data-window="latest">
+        <div class="panel-title"><span id="latest-title">▶ &nbsp;LATEST ESSAYS</span><span class="panel-controls">
+          <button type="button" data-panel-action="minimize" aria-label="Minimize panel">_</button>
+          <button type="button" data-panel-action="maximize" aria-label="Maximize panel">□</button>
+          <button type="button" class="close-control" data-panel-action="close" aria-label="Hide panel">×</button>
+        </span></div>
+        <div class="panel-content essay-list">
+          <a class="essay-row searchable-item" data-search="ánh sáng như một nhân vật filmmaking cinematography" href="filmmaking/">
+            <div class="essay-thumb"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=85" alt="Không gian rạp chiếu phim"></div>
+            <div><h2>Ánh sáng như một nhân vật</h2><p class="mono">FILMMAKING · 15 MIN · COMING SOON</p></div>
+          </a>
+          <a class="essay-row searchable-item" data-search="sức mạnh của sự tĩnh lặng trong điện ảnh criticism" href="essays/">
+            <div class="essay-thumb"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=85" alt="Ánh sáng chiếu qua khung hình điện ảnh"></div>
+            <div><h2>Sức mạnh của sự tĩnh lặng trong điện ảnh</h2><p class="mono">CRITICISM · 12 MIN · COMING SOON</p></div>
+          </a>
+          <a class="essay-row searchable-item" data-search="wong kar wai những mảnh ký ức rời rạc directors" href="directors/">
+            <div class="essay-thumb"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500&q=85" alt="Cảnh quan mang sắc thái điện ảnh"></div>
+            <div><h2>Wong Kar-wai: Những mảnh ký ức rời rạc</h2><p class="mono">DIRECTORS · 18 MIN · COMING SOON</p></div>
+          </a>
+          <p class="search-empty mono" hidden>NO MATCHING ITEMS</p>
+          <a class="action-link all-essays" href="essays/">View all essays <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="panel film-index-panel" aria-labelledby="film-index-title" data-window="film-index">
+        <div class="panel-title"><span id="film-index-title">▶ &nbsp;FILM INDEX / SELECTED</span><span class="panel-controls">
+          <button type="button" data-panel-action="minimize" aria-label="Minimize panel">_</button>
+          <button type="button" data-panel-action="maximize" aria-label="Maximize panel">□</button>
+          <button type="button" class="close-control" data-panel-action="close" aria-label="Hide panel">×</button>
+        </span></div>
+        <div class="panel-content film-index-content">
+          <div class="film-marquee" aria-label="Selected films"><div class="film-track">
+            <div class="film-track-group">
+              <a class="film-card searchable-item" data-search="blade runner 2049 denis villeneuve 2017" href="essays/blade-runner-2049.html"><div class="poster"><span class="number">001</span><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=600&q=85" alt="Hình ảnh đại diện Blade Runner 2049"></div><h3>Blade Runner 2049</h3><p class="mono">2017 / DENIS VILLENEUVE</p></a>
+              <a class="film-card searchable-item" data-search="in the mood for love wong kar wai 2000" href="films/"><div class="poster"><span class="number">002</span><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600&q=85" alt="Hình ảnh đại diện In the Mood for Love"></div><h3>In the Mood for Love</h3><p class="mono">2000 / WONG KAR-WAI</p></a>
+              <a class="film-card searchable-item" data-search="her spike jonze 2013" href="films/"><div class="poster"><span class="number">003</span><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=85" alt="Hình ảnh đại diện Her"></div><h3>Her</h3><p class="mono">2013 / SPIKE JONZE</p></a>
+              <a class="film-card searchable-item" data-search="the grand budapest hotel wes anderson 2014" href="films/"><div class="poster"><span class="number">004</span><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=85" alt="Hình ảnh đại diện The Grand Budapest Hotel"></div><h3>The Grand Budapest Hotel</h3><p class="mono">2014 / WES ANDERSON</p></a>
+              <a class="film-card searchable-item" data-search="arrival denis villeneuve 2016" href="films/"><div class="poster"><span class="number">005</span><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600&q=85" alt="Hình ảnh đại diện Arrival"></div><h3>Arrival</h3><p class="mono">2016 / DENIS VILLENEUVE</p></a>
+              <a class="film-card searchable-item" data-search="eternal sunshine spotless mind michel gondry 2004" href="films/"><div class="poster"><span class="number">006</span><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=85" alt="Hình ảnh đại diện Eternal Sunshine"></div><h3>Eternal Sunshine</h3><p class="mono">2004 / MICHEL GONDRY</p></a>
+            </div>
+            <div class="film-track-group" aria-hidden="true">
+              <a class="film-card" tabindex="-1" href="essays/blade-runner-2049.html"><div class="poster"><span class="number">001</span><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=600&q=85" alt=""></div><h3>Blade Runner 2049</h3><p class="mono">2017 / DENIS VILLENEUVE</p></a>
+              <a class="film-card" tabindex="-1" href="films/"><div class="poster"><span class="number">002</span><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600&q=85" alt=""></div><h3>In the Mood for Love</h3><p class="mono">2000 / WONG KAR-WAI</p></a>
+              <a class="film-card" tabindex="-1" href="films/"><div class="poster"><span class="number">003</span><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=85" alt=""></div><h3>Her</h3><p class="mono">2013 / SPIKE JONZE</p></a>
+              <a class="film-card" tabindex="-1" href="films/"><div class="poster"><span class="number">004</span><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=85" alt=""></div><h3>The Grand Budapest Hotel</h3><p class="mono">2014 / WES ANDERSON</p></a>
+              <a class="film-card" tabindex="-1" href="films/"><div class="poster"><span class="number">005</span><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600&q=85" alt=""></div><h3>Arrival</h3><p class="mono">2016 / DENIS VILLENEUVE</p></a>
+              <a class="film-card" tabindex="-1" href="films/"><div class="poster"><span class="number">006</span><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=85" alt=""></div><h3>Eternal Sunshine</h3><p class="mono">2004 / MICHEL GONDRY</p></a>
+            </div>
+          </div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="closing-banner" aria-label="Ghi chú về điện ảnh">
+      <div class="city-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1000&q=85" alt="Đường chân trời thành phố về đêm"></div>
+      <div class="closing-quote"><span class="slash">/</span><blockquote>“Điện ảnh, với tôi, là một cách để lưu giữ những cảm xúc đã từng chạm đến mình.”</blockquote></div>
+    </section>
+  </main>
+
+  <footer><div class="mono footer-brand">THE CINEMA ARCHIVE &nbsp; // &nbsp; EST. 2026</div><div class="mono footer-links">FILM ESSAYS &nbsp; / &nbsp; FILMMAKING &nbsp; / &nbsp; DIRECTORS &nbsp; / &nbsp; FILM QUOTES</div></footer>
+</div>
+<div class="window-restore" id="windowRestore" hidden><button type="button" id="restoreButton">RESTORE ARCHIVE ↗</button></div>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
