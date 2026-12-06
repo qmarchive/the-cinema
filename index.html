@@ -16,6 +16,20 @@ a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;width
 .masthead{min-height:164px;border:1px solid var(--line);display:grid;grid-template-columns:1.05fr 1.1fr .58fr;align-items:center;gap:28px;padding:20px 30px;background:linear-gradient(100deg,rgba(13,18,39,.96),rgba(10,15,31,.8));position:relative;overflow:hidden}.masthead:after{content:"";position:absolute;width:340px;height:170px;left:12%;bottom:-130px;border:1px solid rgba(255,85,206,.65);border-radius:50%;transform:rotate(-12deg)}.logo{font:italic 600 clamp(34px,5vw,68px)/.82 var(--sans);letter-spacing:-.08em;text-transform:uppercase;transform:skewX(-7deg);position:relative;z-index:1}.logo span{display:block}.logo span:nth-child(2){color:var(--pink);padding-left:16px}.logo span:nth-child(3){color:#eaf5ff}.masthead-image{height:108px;border:1px solid var(--line);overflow:hidden;position:relative}.masthead-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,218,255,.2),rgba(255,50,180,.22));mix-blend-mode:screen}.masthead-description{border-left:1px solid var(--soft);padding-left:24px;color:#d3dfef;font:11px/1.7 var(--mono);text-transform:uppercase}.barcode{width:118px;height:19px;margin-top:13px;background:repeating-linear-gradient(90deg,#e8f6ff 0 2px,transparent 2px 4px,#e8f6ff 4px 5px,transparent 5px 8px)}
 .navigation{border:1px solid var(--line);border-top:0;background:rgba(14,19,39,.96)}.nav-inner{display:flex;align-items:stretch;justify-content:space-between;gap:14px}.nav-links{display:flex;flex:1;min-width:0}.nav-links a{min-height:46px;display:flex;align-items:center;padding:0 18px;color:#dbe8f7;font:11px var(--mono);text-transform:uppercase;border-right:1px solid rgba(100,234,255,.09);white-space:nowrap}.nav-links a b{color:var(--pink);font-weight:400;margin-right:9px}.nav-links a:hover,.nav-links a.active{color:var(--pink);background:rgba(255,85,206,.09);box-shadow:inset 0 -3px var(--pink)}
 .search-link{display:flex;align-items:center;gap:8px;align-self:center;border:1px solid var(--line);padding:7px 10px;min-width:205px;margin:0 10px}.search-link input{width:100%;min-width:0;border:0;outline:0;color:var(--ink);background:transparent;font:10px var(--mono);letter-spacing:.06em}.search-link input::placeholder{color:#c5d7e9}.search-link button{border:0;color:var(--pink);background:transparent;cursor:pointer;font:17px var(--mono)}.search-link span{color:var(--cyan);font-size:16px}.search-link:focus-within{border-color:var(--pink)}
+.search-wrap{position:relative;align-self:center;margin:0 10px;width:min(255px,30%);z-index:40}
+.search-wrap .search-link{width:100%;min-width:0;margin:0}
+.search-results{position:absolute;top:calc(100% + 7px);right:0;width:min(390px,calc(100vw - 32px));max-height:360px;overflow-y:auto;border:1px solid var(--cyan);background:rgba(12,20,39,.98);box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 18px rgba(100,234,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.search-results[hidden]{display:none}
+.search-results-heading{padding:9px 11px;border-bottom:1px solid var(--soft);color:var(--cyan);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.search-result{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 11px;border-bottom:1px solid rgba(100,234,255,.12);color:var(--ink);transition:background .18s}
+.search-result:last-child{border-bottom:0}
+.search-result:hover,.search-result:focus-visible{outline:0;background:rgba(255,85,206,.13)}
+.search-result strong{display:block;font:500 13px/1.3 var(--serif)}
+.search-result small{display:block;margin-top:4px;color:var(--muted);font:8px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.search-result-arrow{color:var(--pink);font:14px var(--mono)}
+.search-no-results{padding:14px;color:var(--muted);font:10px/1.6 var(--mono)}
+@media(max-width:760px){.search-wrap{width:100%;margin:8px 0 0}.search-results{left:0;right:auto;width:100%}}
+
 .panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(13,20,39,.96),rgba(8,13,28,.96));box-shadow:0 0 16px rgba(100,234,255,.08);min-width:0;transform-origin:center top}.panel-title{min-height:29px;display:flex;align-items:center;justify-content:space-between;padding:4px 9px;border-bottom:1px solid var(--line);background:rgba(100,234,255,.055);color:var(--cyan);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.panel-title strong{color:var(--pink);font-weight:500}.panel-controls{display:flex;gap:5px}.panel-controls button{width:17px;height:16px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--cyan);color:var(--cyan);background:rgba(100,234,255,.04);font:11px var(--mono);cursor:pointer;transition:.2s}.panel-controls button:last-child{border-color:var(--pink);color:var(--pink)}.panel-controls button:hover{color:#080b18;border-color:var(--pink);background:var(--pink);transform:translateY(-2px) scale(1.1);box-shadow:0 0 10px rgba(255,85,206,.5)}.panel-controls button:active{transform:translateY(1px) scale(.92)}
 .panel-lowered{animation:lower .65s ease}.panel-expanded{animation:expand .65s ease}.panel-replaying{animation:replay 1.15s ease}@keyframes lower{45%{transform:translateY(22px) scale(.985)}}@keyframes expand{45%{transform:scale(1.035);box-shadow:0 0 28px rgba(100,234,255,.22)}}@keyframes replay{42%,58%{opacity:0;transform:translateY(24px) scale(.94)}}
 .featured-panel,.quote-panel{border-color:rgba(255,85,206,.72);box-shadow:0 0 18px rgba(255,85,206,.1)}.featured-panel .panel-title,.quote-panel .panel-title{color:var(--pink);background:rgba(255,85,206,.08);border-color:rgba(255,85,206,.45)}
@@ -36,11 +50,12 @@ a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;width
 .actor-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--muted);font:10px var(--mono);background:linear-gradient(145deg,#151d36,#080b18)}
 .gallery-note{padding:11px 20px 14px;border-top:1px solid var(--soft);display:flex;align-items:center;justify-content:center;gap:18px}.gallery-note:before,.gallery-note:after{content:"";height:1px;flex:1;background:var(--line)}.gallery-note .slash{color:var(--pink);font:italic 38px var(--serif)}.gallery-note blockquote{margin:0;color:#e8edff;text-align:center;font:italic 500 clamp(15px,1.7vw,21px)/1.35 var(--serif)}
 /* Actor detail modal */
-.actor-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,6,16,.86);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
-.actor-modal.is-open{display:flex;animation:modalFadeIn .25s ease both}
-@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
-.actor-modal-dialog{position:relative;width:min(900px,100%);max-height:min(82vh,760px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);overflow:hidden;border:1px solid var(--cyan);background:linear-gradient(135deg,#111a31,#080d1c 72%);box-shadow:0 0 0 1px rgba(255,85,206,.38),0 0 42px rgba(100,234,255,.16),0 0 70px rgba(255,85,206,.12);animation:modalRise .32s ease both}
-@keyframes modalRise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.actor-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,9,22,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .48s ease,visibility .48s ease}
+.actor-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.actor-modal.is-closing{opacity:0;visibility:visible;pointer-events:none}
+.actor-modal-dialog{position:relative;width:min(900px,100%);max-height:min(82vh,760px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);overflow:hidden;border:1px solid var(--cyan);background:linear-gradient(135deg,#1a2946,#111b32 72%);box-shadow:0 0 0 1px rgba(255,85,206,.38),0 0 42px rgba(100,234,255,.16),0 0 70px rgba(255,85,206,.12);opacity:0;transform:translateY(22px) scale(.975);transition:opacity .48s ease,transform .58s cubic-bezier(.2,.75,.25,1)}
+.actor-modal.is-open .actor-modal-dialog{opacity:1;transform:translateY(0) scale(1)}
+.actor-modal.is-closing .actor-modal-dialog{opacity:0;transform:translateY(12px) scale(.985)}
 .actor-modal-dialog:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border:1px solid rgba(255,85,206,.22)}
 .actor-modal-image{position:relative;min-height:420px;max-height:min(82vh,760px);overflow:hidden;background:#0b1224}
 .actor-modal-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.9) contrast(1.06)}
@@ -51,7 +66,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;width
 .actor-modal-rule{width:64px;height:2px;margin:0 0 22px;background:linear-gradient(90deg,var(--cyan),var(--pink))}
 .actor-modal-bio{margin:0;color:#d3deef;font:14px/1.85 var(--serif);white-space:pre-line}
 .actor-modal-index{margin-top:30px;color:var(--muted);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.actor-modal-close{position:absolute;top:12px;right:12px;z-index:5;width:34px;height:34px;border:1px solid var(--pink);background:rgba(8,11,24,.82);color:var(--pink);font:20px/1 var(--mono);cursor:pointer;transition:.2s}
+.actor-modal-close{position:absolute;top:12px;right:12px;z-index:5;width:34px;height:34px;border:1px solid var(--pink);background:rgba(20,31,54,.94);color:var(--pink);font:20px/1 var(--mono);cursor:pointer;transition:.2s}
 .actor-modal-close:hover,.actor-modal-close:focus-visible{outline:none;background:var(--pink);color:#080b18;box-shadow:0 0 15px rgba(255,85,206,.45)}
 body.modal-open{overflow:hidden}
 footer{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--cyan);padding:14px 0 20px}.footer-brand{color:var(--cyan)}.footer-links{text-align:right}.empty-state{padding:14px;color:var(--muted);font:9px/1.6 var(--mono);text-align:center}.search-hidden{display:none!important}
@@ -80,13 +95,13 @@ footer{min-height:48px;display:flex;align-items:center;justify-content:space-bet
 <div class="masthead-description">A personal archive<br>of film essays,<br>filmmaking, directors<br>and cinematic notes.<div class="barcode"></div></div>
 </header>
 <nav class="navigation" aria-label="Điều hướng chính"><div class="nav-inner"><div class="nav-links">
-<a class="active" href="criticism/"><b>[01]</b> Essays</a><a href="filmmaking/"><b>[02]</b> Filmmaking</a><a href="directors/"><b>[03]</b> Directors</a><a href="films/"><b>[04]</b> Film Index</a><a href="film-quotes/"><b>[05]</b> Film Quotes</a>
-</div><form class="search-link" id="siteSearch" role="search" onsubmit="return false;"><input type="search" id="searchInput" placeholder="SEARCH..." aria-label="Tìm kiếm bài viết, phim, diễn viên và nhạc phim"><button type="button" id="clearSearch" aria-label="Xóa tìm kiếm">×</button><span>⌕</span></form></div></nav>
+<a class="active" href="./" aria-current="page"><b>[00]</b> Home</a><a href="essays/"><b>[01]</b> Essays</a><a href="filmmaking/"><b>[02]</b> Filmmaking</a><a href="directors/"><b>[03]</b> Directors</a><a href="films/"><b>[04]</b> Film Index</a><a href="film-quotes/"><b>[05]</b> Film Quotes</a>
+</div><div class="search-wrap"><form class="search-link" id="siteSearch" role="search" onsubmit="return false;"><input type="search" id="searchInput" placeholder="SEARCH..." aria-label="Tìm kiếm bài viết"><button type="button" id="clearSearch" aria-label="Xóa tìm kiếm">×</button><span>⌕</span></form><div class="search-results" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm" hidden></div></div></div></nav>
 <main>
 <div class="top-grid">
 <section class="panel featured-panel"><div class="panel-title"><strong>▶ &nbsp;FEATURED ESSAY</strong><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
-<div class="featured-content"><a class="featured-image" href="criticism/blade-runner-2049.html"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400&q=90" alt="Thành phố tương lai trong sắc xanh và tím"></a>
-<div class="featured-copy"><div class="mono feature-number">NO. 001 / FEATURED</div><h1>Kiến trúc<br>của sự cô độc</h1><p class="mono film-data">BLADE RUNNER 2049 (2017)</p><p class="mono director-data">DENIS VILLENEUVE</p><p class="description">Một phân tích về cách bộ phim kiến tạo không gian, bản ngã và cảm giác tồn tại trong một thế giới hậu nhân loại.</p><a class="action-link" href="criticism/blade-runner-2049.html">Read essay <span>→</span></a></div></div></section>
+<div class="featured-content"><a class="featured-image" id="featuredImageLink" href="filmmaking/"><img id="featuredImage" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400&q=90" alt="Không gian rạp chiếu phim"></a>
+<div class="featured-copy"><div class="mono feature-number" id="featuredNumber">NO. 001 / LATEST ESSAY</div><h1 id="featuredTitle">Ánh sáng như một nhân vật</h1><p class="mono film-data" id="featuredCategory">FILMMAKING</p><p class="mono director-data" id="featuredMeta">15 MIN · COMING SOON</p><p class="description" id="featuredDescription">Một bài viết mới trong thư viện THE CINEMA ARCHIVE.</p><a class="action-link" id="featuredReadLink" href="filmmaking/">Read essay <span>→</span></a></div></div></section>
 <aside class="panel quote-panel"><div class="panel-title"><strong>▶ &nbsp;FILM QUOTES</strong><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
 <div class="quote-body" aria-live="polite"><div class="quote-mark">「</div><blockquote class="quote-text" id="quoteText">“All those moments will be lost in time, like tears in rain.”</blockquote><div class="mono quote-attribution" id="quoteAttribution">— BLADE RUNNER 2049 (2017)</div></div>
 <div class="quote-list"><p class="mono quote-list-label">SELECT A FILM</p>
@@ -187,13 +202,20 @@ function openActorModal(actor,index){
   document.body.classList.add("modal-open");
   actorModalClose.focus();
 }
+let actorModalClosing=false;
 function closeActorModal(){
-  if(!actorModal.classList.contains("is-open"))return;
+  if(!actorModal.classList.contains("is-open")||actorModalClosing)return;
+  actorModalClosing=true;
+  actorModal.classList.add("is-closing");
   actorModal.classList.remove("is-open");
   actorModal.setAttribute("aria-hidden","true");
   document.body.classList.remove("modal-open");
-  actorModalImage.src="";
-  if(lastFocusedActor&&typeof lastFocusedActor.focus==="function")lastFocusedActor.focus();
+  window.setTimeout(()=>{
+    actorModal.classList.remove("is-closing");
+    actorModalImage.src="";
+    actorModalClosing=false;
+    if(lastFocusedActor&&typeof lastFocusedActor.focus==="function")lastFocusedActor.focus();
+  },600);
 }
 actorModalClose.addEventListener("click",closeActorModal);
 actorModal.addEventListener("click",event=>{if(event.target===actorModal)closeActorModal();});
@@ -307,10 +329,116 @@ audio.addEventListener("timeupdate",()=>{currentTime.textContent=timeString(audi
 audio.addEventListener("play",()=>{toggle.textContent="Ⅱ";renderTracks();});audio.addEventListener("pause",()=>{toggle.textContent="▶";renderTracks();});audio.addEventListener("ended",()=>{if(tracks.length)playTrack((activeTrack+1)%tracks.length);});
 progress.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(progress.value)/100*audio.duration;});
 
-// Search current visible content: essays, film cards, actors and soundtrack titles.
+// HOME ARTICLE REGISTRY
+// Keep this small static registry while Home is being built.
+// When the Essays section is ready, this same structure can move into JSON.
+const homeArticles=[
+  {
+    title:"Ánh sáng như một nhân vật",
+    category:"FILMMAKING",
+    meta:"15 MIN · COMING SOON",
+    description:"Một bài viết về cách ánh sáng định hình cảm xúc và ngôn ngữ hình ảnh trong điện ảnh.",
+    image:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400&q=90",
+    href:"filmmaking/"
+  },
+  {
+    title:"Sức mạnh của sự tĩnh lặng trong điện ảnh",
+    category:"CRITICISM",
+    meta:"12 MIN · COMING SOON",
+    description:"Một khảo sát về nhịp điệu, khoảng lặng và sức mạnh của những điều không được nói ra.",
+    image:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=85",
+    href:"criticism/"
+  },
+  {
+    title:"Wong Kar-wai: Những mảnh ký ức rời rạc",
+    category:"DIRECTORS",
+    meta:"18 MIN · COMING SOON",
+    description:"Những ghi chép về ký ức, thời gian và phong cách hình ảnh của Wong Kar-wai.",
+    image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500&q=85",
+    href:"directors/"
+  }
+];
+
+// The first registry entry is treated as the newest until article dates/JSON are introduced.
+function renderFeaturedEssay(article,index=0){
+  if(!article)return;
+  document.getElementById("featuredImageLink").href=article.href;
+  document.getElementById("featuredImage").src=article.image;
+  document.getElementById("featuredImage").alt=article.title;
+  document.getElementById("featuredNumber").textContent="NO. "+String(index+1).padStart(3,"0")+" / LATEST ESSAY";
+  document.getElementById("featuredTitle").textContent=article.title;
+  document.getElementById("featuredCategory").textContent=article.category;
+  document.getElementById("featuredMeta").textContent=article.meta;
+  document.getElementById("featuredDescription").textContent=article.description;
+  document.getElementById("featuredReadLink").href=article.href;
+}
+renderFeaturedEssay(homeArticles[0]);
+
+// Search suggestions are article-only and appear below the search field.
 const searchInput=document.getElementById("searchInput");
-function runSearch(){const query=searchInput.value.trim().toLocaleLowerCase("vi");document.querySelectorAll(".essay-row,.film-card,.actor-card,.track-row").forEach(item=>{const text=(item.dataset.searchText||item.textContent).toLocaleLowerCase("vi");item.classList.toggle("search-hidden",!!query&&!text.includes(query));});}
-searchInput.addEventListener("input",runSearch);document.getElementById("clearSearch").addEventListener("click",()=>{searchInput.value="";runSearch();searchInput.focus();});
+const searchResults=document.getElementById("searchResults");
+const clearSearch=document.getElementById("clearSearch");
+
+function renderSearchResults(){
+  const query=searchInput.value.trim().toLocaleLowerCase("vi");
+  searchResults.innerHTML="";
+  if(!query){
+    searchResults.hidden=true;
+    return;
+  }
+
+  const matches=homeArticles.filter(article=>{
+    const searchable=[article.title,article.category,article.meta,article.description].join(" ").toLocaleLowerCase("vi");
+    return searchable.includes(query);
+  });
+
+  const heading=document.createElement("div");
+  heading.className="search-results-heading";
+  heading.textContent=matches.length+" ARTICLE"+(matches.length===1?"":"S")+" FOUND";
+  searchResults.append(heading);
+
+  if(!matches.length){
+    const empty=document.createElement("div");
+    empty.className="search-no-results";
+    empty.textContent="Không tìm thấy bài viết phù hợp.";
+    searchResults.append(empty);
+  }else{
+    matches.forEach(article=>{
+      const link=document.createElement("a");
+      link.className="search-result";
+      link.href=article.href;
+      const copy=document.createElement("span");
+      const title=document.createElement("strong");
+      title.textContent=article.title;
+      const meta=document.createElement("small");
+      meta.textContent=article.category+" · "+article.meta;
+      copy.append(title,meta);
+      const arrow=document.createElement("span");
+      arrow.className="search-result-arrow";
+      arrow.textContent="↗";
+      link.append(copy,arrow);
+      searchResults.append(link);
+    });
+  }
+  searchResults.hidden=false;
+}
+
+searchInput.addEventListener("input",renderSearchResults);
+clearSearch.addEventListener("click",()=>{
+  searchInput.value="";
+  renderSearchResults();
+  searchInput.focus();
+});
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".search-wrap"))searchResults.hidden=true;
+});
+searchInput.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    searchResults.hidden=true;
+    searchInput.blur();
+  }
+});
+
 loadActors();loadMusic();
 </script>
 </body>
