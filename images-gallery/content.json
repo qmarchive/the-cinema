@@ -1,12 +1,36 @@
-[
-
-  {
-
-    "name": "Cillian Murphy",
-
-    "image": "images-gallery/images/actor-01.jpg",
-
-    "description": "Irish actor, known for Oppenheimer and Peaky Blinders."
-  }
-]
-
+{
+  "actors": [
+    {
+      "name": "Cillian Murphy",
+      "image": "images-gallery/images/actor-01.jpg",
+      "description": "Irish actor, known for Oppenheimer and Peaky Blinders."
+    },
+    {
+      "name": "Tilda Swinton",
+      "image": "images-gallery/images/actor-02.jpg",
+      "description": "British actress known for her distinctive performances."
+    }
+  ],
+  "cinemaNotes": [
+    {
+      "position": "top",
+      "eyebrow": "CINEMA & EMOTION // NOTE 01",
+      "title": "Khi điện ảnh chạm vào thế giới bên trong",
+      "text": "Có những bộ phim không chỉ để xem, mà để soi chiếu. Chúng mở ra một vùng ký ức, một nỗi cô đơn, hay một cảm giác mà ta chưa từng gọi thành tên.",
+      "image": "images-gallery/images/emotion-01.gif",
+      "alt": "Cinematic emotional visual",
+      "linkText": "READ NOTE →",
+      "link": "#"
+    },
+    {
+      "position": "bottom",
+      "eyebrow": "CINEMA & THE SELF // NOTE 02",
+      "title": "Về những đổ vỡ và sự tái sinh",
+      "text": "Điện ảnh luôn cho ta thấy: có những lần tan vỡ không phải là kết thúc, mà là một cách khác để bắt đầu lại.",
+      "image": "images-gallery/images/emotion-02.gif",
+      "alt": "Cinematic visual about renewal",
+      "linkText": "READ NOTE →",
+      "link": "#"
+    }
+  ]
+}
