@@ -49,6 +49,23 @@ a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;width
 .actor-number{position:absolute;top:5px;left:6px;z-index:1;color:white;text-shadow:0 1px 5px #000;font:10px var(--mono);pointer-events:none}
 .actor-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--muted);font:10px var(--mono);background:linear-gradient(145deg,#151d36,#080b18)}
 .gallery-note{padding:11px 20px 14px;border-top:1px solid var(--soft);display:flex;align-items:center;justify-content:center;gap:18px}.gallery-note:before,.gallery-note:after{content:"";height:1px;flex:1;background:var(--line)}.gallery-note .slash{color:var(--pink);font:italic 38px var(--serif)}.gallery-note blockquote{margin:0;color:#e8edff;text-align:center;font:italic 500 clamp(15px,1.7vw,21px)/1.35 var(--serif)}
+
+/* JSON-driven cinematic GIF notes */
+.cinema-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.cinema-note{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:210px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(120deg,rgba(13,20,39,.98),rgba(8,13,28,.92));box-shadow:0 0 16px rgba(100,234,255,.07)}
+.cinema-note-media{min-height:210px;overflow:hidden;position:relative;background:#0a1020}
+.cinema-note-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.cinema-note:hover .cinema-note-media img{transform:scale(1.045)}
+.cinema-note-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(17px,2.2vw,30px);min-width:0}
+.cinema-note-eyebrow{margin:0 0 11px;color:var(--cyan);font:9px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.cinema-note-title{margin:0 0 10px;color:#f1f4ff;font:italic 500 clamp(20px,2vw,29px)/1.12 var(--serif)}
+.cinema-note-text{margin:0 0 14px;color:#cbd7e9;font:12px/1.7 var(--serif);white-space:pre-line}
+.cinema-note-link{align-self:flex-start;color:var(--pink);border-bottom:1px solid var(--pink);padding-bottom:4px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cinema-note-link:hover{color:var(--cyan);border-color:var(--cyan)}
+.cinema-notes-empty{grid-column:1/-1;padding:12px;border:1px dashed var(--soft);color:var(--muted);font:9px/1.6 var(--mono);text-align:center}
+@media(max-width:760px){.cinema-notes{grid-template-columns:1fr}.cinema-note{min-height:190px}.cinema-note-media{min-height:190px}}
+@media(max-width:420px){.cinema-note{grid-template-columns:1fr}.cinema-note-media{min-height:190px;aspect-ratio:16/9}.cinema-note-copy{padding:18px}}
+
 /* Actor detail modal */
 .actor-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,9,22,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .48s ease,visibility .48s ease}
 .actor-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
@@ -110,6 +127,12 @@ footer{min-height:48px;display:flex;align-items:center;justify-content:space-bet
 <section class="panel latest-panel"><div class="panel-title"><span>▶ &nbsp;LATEST ESSAYS</span><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
 <div class="essay-list latest-essay-list" id="latestEssayList"><div class="empty-state">NO PUBLISHED ESSAYS YET</div></div></section>
 </div>
+
+<!-- Cinematic note 01: content and GIF are managed in images-gallery/content.json -->
+<section class="cinema-notes" id="cinemaNotesTop" aria-label="Cinematic note 01">
+  <div class="cinema-notes-empty">Đang tải CINEMA NOTE 01…</div>
+</section>
+
 <div class="middle-grid">
 <section class="panel"><div class="panel-title"><span>▶ &nbsp;FILM INDEX / SELECTED</span><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
 <div class="film-index-content"><div class="film-marquee"><div class="film-track" id="filmTrack">
@@ -145,6 +168,11 @@ footer{min-height:48px;display:flex;align-items:center;justify-content:space-bet
 <section class="panel gallery-panel"><div class="panel-title"><span>▶ &nbsp;ACTORS GALLERY &nbsp;//&nbsp; 24 ICONIC ACTORS</span><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
 <div class="gallery-grid" id="actorGallery"><div class="empty-state" style="grid-column:1/-1">Đang tải images-gallery/content.json…</div></div>
 <div class="gallery-note"><span class="slash">/</span><blockquote>“Điện ảnh, với tôi, là một cách để lưu giữ những cảm xúc đã từng chạm đến mình.”</blockquote></div></section>
+
+<!-- Cinematic note 02: content and GIF are managed in images-gallery/content.json -->
+<section class="cinema-notes" id="cinemaNotesBottom" aria-label="Cinematic note 02">
+  <div class="cinema-notes-empty">Đang tải CINEMA NOTE 02…</div>
+</section>
 </main>
 <footer><div class="mono footer-brand">THE CINEMA ARCHIVE &nbsp; // &nbsp; EST. 2026</div><div class="mono footer-links">FILM ESSAYS &nbsp; / &nbsp; FILMMAKING &nbsp; / &nbsp; DIRECTORS &nbsp; / &nbsp; FILM QUOTES</div></footer>
 </div>
@@ -217,55 +245,120 @@ actorModalClose.addEventListener("click",closeActorModal);
 actorModal.addEventListener("click",event=>{if(event.target===actorModal)closeActorModal();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeActorModal();});
 
-async function loadActors(){
-  try{
-    const response=await fetch("images-gallery/content.json",{cache:"no-store"});
-    if(!response.ok)throw Error("Không tìm thấy images-gallery/content.json");
-    const actors=await response.json();
-    if(!Array.isArray(actors))throw Error("JSON gallery phải là một mảng.");
-    actorGallery.innerHTML="";
-    actors.slice(0,24).forEach((actor,index)=>{
-      const card=document.createElement("button");
-      card.type="button";
-      card.className="actor-card";
-      card.setAttribute("aria-label","Xem thông tin "+(actor.name||"diễn viên"));
-      card.disabled=!(actor.name&&actor.image);
-      if(actor.image){
-        const img=document.createElement("img");
-        img.src=actor.image;
-        img.alt=actor.name||"Actor "+(index+1);
-        img.loading="lazy";
-        img.onerror=()=>{img.style.display="none";};
-        card.append(img);
-      }else{
-        const placeholder=document.createElement("span");
-        placeholder.className="actor-placeholder";
-        placeholder.textContent="IMAGE "+String(index+1).padStart(2,"0");
-        card.append(placeholder);
-      }
-      const number=document.createElement("span");
-      number.className="actor-number";
-      number.textContent=String(index+1).padStart(2,"0");
-      card.append(number);
-      card.dataset.searchText=[actor.name,actor.description].join(" ");
-      card.addEventListener("click",()=>openActorModal(actor,index));
-      actorGallery.append(card);
-    });
-    for(let i=actors.length;i<24;i++){
-      const card=document.createElement("div");
-      card.className="actor-card";
-      card.setAttribute("aria-hidden","true");
-      const number=document.createElement("span");
-      number.className="actor-number";
-      number.textContent=String(i+1).padStart(2,"0");
+function renderActors(actors){
+  actorGallery.innerHTML="";
+  actors.slice(0,24).forEach((actor,index)=>{
+    const card=document.createElement("button");
+    card.type="button";
+    card.className="actor-card";
+    card.setAttribute("aria-label","Xem thông tin "+(actor.name||"diễn viên"));
+    card.disabled=!(actor.name&&actor.image);
+    if(actor.image){
+      const img=document.createElement("img");
+      img.src=actor.image;
+      img.alt=actor.name||"Actor "+(index+1);
+      img.loading="lazy";
+      img.onerror=()=>{img.style.display="none";};
+      card.append(img);
+    }else{
       const placeholder=document.createElement("span");
       placeholder.className="actor-placeholder";
-      placeholder.textContent="ADD ACTOR";
-      card.append(number,placeholder);
-      actorGallery.append(card);
+      placeholder.textContent="IMAGE "+String(index+1).padStart(2,"0");
+      card.append(placeholder);
+    }
+    const number=document.createElement("span");
+    number.className="actor-number";
+    number.textContent=String(index+1).padStart(2,"0");
+    card.append(number);
+    card.dataset.searchText=[actor.name,actor.description].join(" ");
+    card.addEventListener("click",()=>openActorModal(actor,index));
+    actorGallery.append(card);
+  });
+  for(let i=actors.length;i<24;i++){
+    const card=document.createElement("div");
+    card.className="actor-card";
+    card.setAttribute("aria-hidden","true");
+    const number=document.createElement("span");
+    number.className="actor-number";
+    number.textContent=String(i+1).padStart(2,"0");
+    const placeholder=document.createElement("span");
+    placeholder.className="actor-placeholder";
+    placeholder.textContent="ADD ACTOR";
+    card.append(number,placeholder);
+    actorGallery.append(card);
+  }
+}
+
+function renderCinemaNote(container,note,index){
+  if(!note){container.hidden=true;return;}
+  container.innerHTML="";
+  const card=document.createElement("article");
+  card.className="cinema-note";
+  const media=document.createElement("div");
+  media.className="cinema-note-media";
+  const image=document.createElement("img");
+  image.src=note.image||"";
+  image.alt=note.alt||note.title||"Cinematic GIF";
+  image.loading="lazy";
+  image.onerror=()=>{
+    media.innerHTML="";
+    const fallback=document.createElement("div");
+    fallback.className="cinema-notes-empty";
+    fallback.textContent="Không tải được GIF: "+(note.image||"chưa khai báo đường dẫn ảnh");
+    media.append(fallback);
+  };
+  media.append(image);
+  const copy=document.createElement("div");
+  copy.className="cinema-note-copy";
+  const eyebrow=document.createElement("p");
+  eyebrow.className="cinema-note-eyebrow";
+  eyebrow.textContent=note.eyebrow||("CINEMA NOTE / "+index);
+  const title=document.createElement("h2");
+  title.className="cinema-note-title";
+  title.textContent=note.title||"Untitled note";
+  const body=document.createElement("p");
+  body.className="cinema-note-text";
+  body.textContent=note.text||"";
+  copy.append(eyebrow,title,body);
+  if(note.link&&note.link!=="#"){
+    const link=document.createElement("a");
+    link.className="cinema-note-link";
+    link.href=note.link;
+    link.textContent=note.linkText||"READ NOTE →";
+    copy.append(link);
+  }
+  card.append(media,copy);
+  container.append(card);
+  container.hidden=false;
+}
+
+function renderCinemaNotes(notes){
+  const top=document.getElementById("cinemaNotesTop");
+  const bottom=document.getElementById("cinemaNotesBottom");
+  const topNote=notes.find(note=>note.position==="top")||notes[0];
+  const bottomNote=notes.find(note=>note.position==="bottom")||notes[1];
+  renderCinemaNote(top,topNote,"01");
+  renderCinemaNote(bottom,bottomNote,"02");
+}
+
+async function loadGalleryContent(){
+  try{
+    const response=await fetch("images-gallery/content.json",{cache:"no-store"});
+    if(!response.ok)throw Error("Không tìm thấy images-gallery/content.json (HTTP "+response.status+").");
+    const data=await response.json();
+    // Supports the original V7 array format and the expanded object format.
+    const actors=Array.isArray(data)?data:(Array.isArray(data.actors)?data.actors:[]);
+    const notes=Array.isArray(data.cinemaNotes)?data.cinemaNotes:[];
+    renderActors(actors);
+    renderCinemaNotes(notes);
+    if(!notes.length){
+      document.getElementById("cinemaNotesTop").hidden=true;
+      document.getElementById("cinemaNotesBottom").hidden=true;
     }
   }catch(error){
     actorGallery.innerHTML='<div class="empty-state" style="grid-column:1/-1">Chưa tải được gallery: '+error.message+'. Kiểm tra images-gallery/content.json.</div>';
+    document.getElementById("cinemaNotesTop").hidden=true;
+    document.getElementById("cinemaNotesBottom").hidden=true;
   }
 }
 
@@ -482,7 +575,7 @@ searchInput.addEventListener("keydown",event=>{
   }
 });
 
-loadActors();loadMusic();
+loadGalleryContent();loadMusic();
 </script>
 </body>
 </html>
