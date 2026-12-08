@@ -44,4 +44,637 @@ a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;width
 .actor-card img{filter:grayscale(1) contrast(1.04);transition:transform .35s,filter .35s}
 .actor-card:hover,.actor-card:focus-visible{z-index:2;border-color:var(--pink);outline:none;box-shadow:0 0 15px rgba(255,85,206,.45)}
 .actor-card:hover img,.actor-card:focus-visible img{transform:scale(1.13);filter:grayscale(0) contrast(1.08)}
-.actor-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(100,234,255,0),rgba(100,234,255,.22) 45%,rgba(255,85,206,.3));opa
+.actor-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(100,234,255,0),rgba(100,234,255,.22) 45%,rgba(255,85,206,.3));opacity:0;mix-blend-mode:screen;transition:opacity .3s}
+.actor-card:hover:after,.actor-card:focus-visible:after{opacity:1}
+.actor-number{position:absolute;top:5px;left:6px;z-index:1;color:white;text-shadow:0 1px 5px #000;font:10px var(--mono);pointer-events:none}
+.actor-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--muted);font:10px var(--mono);background:linear-gradient(145deg,#151d36,#080b18)}
+.gallery-note{padding:11px 20px 14px;border-top:1px solid var(--soft);display:flex;align-items:center;justify-content:center;gap:18px}.gallery-note:before,.gallery-note:after{content:"";height:1px;flex:1;background:var(--line)}.gallery-note .slash{color:var(--pink);font:italic 38px var(--serif)}.gallery-note blockquote{margin:0;color:#e8edff;text-align:center;font:italic 500 clamp(15px,1.7vw,21px)/1.35 var(--serif)}
+
+/* JSON-driven cinematic GIF notes */
+.cinema-notes{display:block;width:100%;margin-top:14px}
+.cinema-note{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:210px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(120deg,rgba(13,20,39,.98),rgba(8,13,28,.92));box-shadow:0 0 16px rgba(100,234,255,.07)}
+.cinema-note-media{min-height:210px;overflow:hidden;position:relative;background:#0a1020}
+.cinema-note-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.cinema-note:hover .cinema-note-media img{transform:scale(1.045)}
+.cinema-note-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(17px,2.2vw,30px);min-width:0}
+.cinema-note-eyebrow{margin:0 0 11px;color:var(--cyan);font:9px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.cinema-note-title{margin:0 0 10px;color:#f1f4ff;font:italic 500 clamp(20px,2vw,29px)/1.12 var(--serif)}
+.cinema-note-text{margin:0 0 14px;color:#cbd7e9;font:12px/1.7 var(--serif);white-space:pre-line}
+.cinema-note-link{align-self:flex-start;color:var(--pink);border-bottom:1px solid var(--pink);padding-bottom:4px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cinema-note-link:hover{color:var(--cyan);border-color:var(--cyan)}.cinema-note.is-reversed{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.cinema-note.is-reversed .cinema-note-copy{order:1}.cinema-note.is-reversed .cinema-note-media{order:2}
+.cinema-notes-empty{grid-column:1/-1;padding:12px;border:1px dashed var(--soft);color:var(--muted);font:9px/1.6 var(--mono);text-align:center}
+@media(max-width:760px){.cinema-notes{grid-template-columns:1fr}.cinema-note{min-height:190px}.cinema-note-media{min-height:190px}}
+@media(max-width:420px){.cinema-note{grid-template-columns:1fr}.cinema-note-media{min-height:190px;aspect-ratio:16/9}.cinema-note-copy{padding:18px}.cinema-note.is-reversed{grid-template-columns:1fr}.cinema-note.is-reversed .cinema-note-media{order:0}.cinema-note.is-reversed .cinema-note-copy{order:0}}
+
+/* Actor detail modal */
+.actor-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,9,22,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .48s ease,visibility .48s ease}
+.actor-modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.actor-modal.is-closing{opacity:0;visibility:visible;pointer-events:none}
+.actor-modal-dialog{position:relative;width:min(900px,100%);max-height:min(82vh,760px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);overflow:hidden;border:1px solid var(--cyan);background:linear-gradient(135deg,#1a2946,#111b32 72%);box-shadow:0 0 0 1px rgba(255,85,206,.38),0 0 42px rgba(100,234,255,.16),0 0 70px rgba(255,85,206,.12);opacity:0;transform:translateY(22px) scale(.975);transition:opacity .48s ease,transform .58s cubic-bezier(.2,.75,.25,1)}
+.actor-modal.is-open .actor-modal-dialog{opacity:1;transform:translateY(0) scale(1)}
+.actor-modal.is-closing .actor-modal-dialog{opacity:0;transform:translateY(12px) scale(.985)}
+.actor-modal-dialog:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border:1px solid rgba(255,85,206,.22)}
+.actor-modal-image{position:relative;min-height:420px;max-height:min(82vh,760px);overflow:hidden;background:#0b1224}
+.actor-modal-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.9) contrast(1.06)}
+.actor-modal-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,11,24,.02),rgba(8,11,24,.12)),linear-gradient(135deg,rgba(100,234,255,.12),rgba(255,85,206,.12));mix-blend-mode:screen;pointer-events:none}
+.actor-modal-copy{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(25px,4vw,48px);overflow-y:auto}
+.actor-modal-kicker{margin:0 0 18px;color:var(--cyan);font:10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.actor-modal-name{margin:0 0 22px;color:#f3f5ff;font:italic 600 clamp(28px,4vw,46px)/1.05 var(--serif);letter-spacing:-.035em}
+.actor-modal-rule{width:64px;height:2px;margin:0 0 22px;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.actor-modal-bio{margin:0;color:#d3deef;font:14px/1.85 var(--serif);white-space:pre-line}
+.actor-modal-index{margin-top:30px;color:var(--muted);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.actor-modal-close{position:absolute;top:12px;right:12px;z-index:5;width:34px;height:34px;border:1px solid var(--pink);background:rgba(20,31,54,.94);color:var(--pink);font:20px/1 var(--mono);cursor:pointer;transition:.2s}
+.actor-modal-close:hover,.actor-modal-close:focus-visible{outline:none;background:var(--pink);color:#080b18;box-shadow:0 0 15px rgba(255,85,206,.45)}
+body.modal-open{overflow:hidden}
+footer{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--cyan);padding:14px 0 20px}.footer-brand{color:var(--cyan)}.footer-links{text-align:right}.empty-state{padding:14px;color:var(--muted);font:9px/1.6 var(--mono);text-align:center}.search-hidden{display:none!important}
+@media(max-width:1100px){.top-grid{grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr)}.latest-panel{grid-column:1/-1}.essay-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.essay-row{grid-template-columns:82px 1fr}.all-essays{grid-column:1/-1}.masthead{grid-template-columns:.9fr 1.1fr}.masthead-info{display:none}}
+@media(max-width:760px){.shell{width:calc(100% - 24px)}.window-meta{display:none}.masthead{grid-template-columns:1fr;gap:15px;padding:18px}.logo{font-size:48px}.masthead-image{height:100px}.nav-inner{display:block;padding:0 9px 8px}.nav-links{overflow-x:auto}.nav-links a{min-height:43px;padding:0 11px;font-size:9px}.search-link{width:100%;margin:8px 0 0;min-width:0}.top-grid,.middle-grid{grid-template-columns:1fr}.top-grid{margin-top:17px}.featured-content{grid-template-columns:1fr}.featured-image{min-height:0;aspect-ratio:16/9}.essay-list{display:block}.essay-row{grid-template-columns:104px 1fr}.film-track .film-card{flex-basis:100px;width:100px}.music-content{grid-template-columns:82px minmax(0,1fr);gap:9px}.music-art{width:82px;height:82px}.music-track-title{font-size:15px}.gallery-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:9px}.gallery-note{gap:9px;padding:10px}.gallery-note .slash{font-size:28px}footer{align-items:flex-start;flex-direction:column}.footer-links{text-align:left}
+.actor-modal{padding:14px}
+.actor-modal-dialog{grid-template-columns:1fr;grid-template-rows:minmax(190px,34vh) minmax(0,1fr);width:min(560px,100%);max-height:88vh;overflow-y:auto}
+.actor-modal-image{min-height:190px;max-height:34vh}
+.actor-modal-copy{padding:24px 25px 28px;min-height:0}
+.actor-modal-kicker{margin-bottom:10px}
+.actor-modal-name{font-size:30px;margin-bottom:14px}
+.actor-modal-rule{margin-bottom:14px}
+.actor-modal-bio{font-size:13px;line-height:1.7}
+.actor-modal-index{margin-top:18px}
+}
+@media(max-width:420px){.nav-links a{padding:0 9px;font-size:8px}.essay-row{grid-template-columns:85px 1fr;gap:9px}.essay-row h2{font-size:14px}.music-content{grid-template-columns:68px minmax(0,1fr);gap:8px}.music-art{width:68px;height:68px}.music-track-title{font-size:14px}.music-controls{gap:4px}.gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.actor-modal-dialog{grid-template-rows:minmax(165px,30vh) minmax(0,1fr)}.actor-modal-image{min-height:165px;max-height:30vh}.actor-modal-copy{padding:20px}.actor-modal-name{font-size:27px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film-track{animation:none}.actor-card img,.actor-card:after,.actor-modal,.actor-modal-dialog{transition:none;animation:none}}
+
+/* MATRIX RAIN BACKGROUND */
+#matrixRain{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.22}
+.shell{position:relative;z-index:2}
+@media(max-width:760px){#matrixRain{opacity:.12}}
+@media(prefers-reduced-motion:reduce){#matrixRain{display:none}}
+/* CYBERPUNK INITIAL LOADER */
+#archiveLoader{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 45%,rgba(30,67,111,.28),transparent 48%),#080b18;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#archiveLoader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-frame{width:min(440px,100%);padding:28px 25px 24px;border:1px solid var(--cyan);background:linear-gradient(145deg,rgba(13,20,39,.97),rgba(8,13,28,.98));box-shadow:0 0 0 1px rgba(255,85,206,.24),0 0 30px rgba(100,234,255,.13),inset 0 0 28px rgba(100,234,255,.035);text-align:center}
+.loader-kicker{margin:0 0 16px;color:var(--pink);font:9px/1.5 var(--mono);letter-spacing:.2em}
+.loader-title{margin:0;color:var(--ink);font:italic 600 clamp(27px,6vw,40px)/1 var(--sans);letter-spacing:-.07em;text-transform:uppercase}
+.loader-title span{color:var(--cyan)}
+.loader-track{height:3px;margin:24px 0 12px;overflow:hidden;background:rgba(100,234,255,.13)}
+.loader-progress{width:38%;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 12px var(--cyan);animation:loaderSweep 1.15s ease-in-out infinite}
+.loader-status{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:9px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+@keyframes loaderSweep{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
+@media(prefers-reduced-motion:reduce){.loader-progress{animation:none;width:100%}#archiveLoader{transition:none}}
+
+</style>
+</head>
+<body>
+
+<canvas id="matrixRain" aria-hidden="true"></canvas>
+<div id="archiveLoader" role="status" aria-live="polite">
+  <div class="loader-frame">
+    <p class="loader-kicker">SYSTEM INITIALIZATION // 2026</p>
+    <h1 class="loader-title">THE CINEMA <span>ARCHIVE</span></h1>
+    <div class="loader-track"><div class="loader-progress"></div></div>
+    <div class="loader-status"><span>Loading archive</span><span id="loaderPercent">0%</span></div>
+  </div>
+</div>
+
+<div class="shell">
+<div class="window-bar"><div class="window-brand"><span class="pixel"></span>THE CINEMA ARCHIVE&nbsp; v1.0</div><div class="window-meta">A PERSONAL FILM ARCHIVE&nbsp; // &nbsp;EST. 2026</div><div class="window-controls"><button type="button" aria-label="Thu nhỏ">_</button><button type="button" aria-label="Phóng to">□</button><button type="button" aria-label="Đóng">×</button></div></div>
+<header class="masthead">
+<a class="logo" href="./" aria-label="THE CINEMA ARCHIVE — Trang chủ"><span>THE</span><span>CINEMA</span><span>ARCHIVE</span></a>
+<div class="masthead-image"><img src="images-gallery/images/archive-banner.jpg" alt="Cyberpunk anime city at dusk"></div>
+<div class="masthead-info"><div class="masthead-description">A personal archive<br>of film essays,<br>filmmaking, directors<br>and cinematic notes.<div class="barcode"></div></div><img class="masthead-mascot" src="images-gallery/images/mascot.gif" alt="THE CINEMA ARCHIVE mascot" width="72" height="112" loading="eager" decoding="async"></div>
+</header>
+<nav class="navigation" aria-label="Điều hướng chính"><div class="nav-inner"><div class="nav-links">
+<a class="active" href="./" aria-current="page"><b>[00]</b> Home</a><a href="essays/"><b>[01]</b> Essays</a><a href="filmmaking/"><b>[02]</b> Filmmaking</a><a href="directors/"><b>[03]</b> Directors</a><a href="films/"><b>[04]</b> Film Index</a><a href="film-quotes/"><b>[05]</b> Film Quotes</a>
+</div><div class="search-wrap"><form class="search-link" id="siteSearch" role="search" onsubmit="return false;"><input type="search" id="searchInput" placeholder="SEARCH..." aria-label="Tìm kiếm bài viết"><button type="button" id="clearSearch" aria-label="Xóa tìm kiếm">×</button><span>⌕</span></form><div class="search-results" id="searchResults" role="listbox" aria-label="Kết quả tìm kiếm" hidden></div></div></div></nav>
+<main>
+<!-- Cinematic note 01: content and GIF are managed in images-gallery/content.json -->
+<section class="cinema-notes" id="cinemaNotesTop" aria-label="Cinematic note 01">
+  <div class="cinema-notes-empty">Đang tải CINEMA NOTE 01…</div>
+</section>
+<div class="top-grid">
+<section class="panel featured-panel"><div class="panel-title"><strong>▶ &nbsp;FEATURED ESSAY</strong><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
+<div class="featured-content"><a class="featured-image" id="featuredImageLink" href="filmmaking/"><img id="featuredImage" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400&q=90" alt="Không gian rạp chiếu phim"></a>
+<div class="featured-copy"><div class="mono feature-number" id="featuredNumber">NO. 001 / LATEST ESSAY</div><h1 id="featuredTitle">Ánh sáng như một nhân vật</h1><p class="mono film-data" id="featuredCategory">FILMMAKING</p><p class="mono director-data" id="featuredMeta">15 MIN · COMING SOON</p><p class="description" id="featuredDescription">Một bài viết mới trong thư viện THE CINEMA ARCHIVE.</p><a class="action-link" id="featuredReadLink" href="filmmaking/">Read essay <span>→</span></a></div></div></section>
+<aside class="panel quote-panel"><div class="panel-title"><strong>▶ &nbsp;FILM QUOTES</strong><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
+<div class="quote-body" aria-live="polite"><div class="quote-mark">「</div><blockquote class="quote-text" id="quoteText">“All those moments will be lost in time, like tears in rain.”</blockquote><div class="mono quote-attribution" id="quoteAttribution">— BLADE RUNNER 2049 (2017)</div></div>
+<div class="quote-list"><p class="mono quote-list-label">SELECT A FILM</p>
+<button class="film-choice" data-film="blade" aria-pressed="true"><span>Blade Runner 2049</span><small>2017</small></button><button class="film-choice" data-film="mood" aria-pressed="false"><span>In the Mood for Love</span><small>2000</small></button><button class="film-choice" data-film="her" aria-pressed="false"><span>Her</span><small>2013</small></button><button class="film-choice" data-film="budapest" aria-pressed="false"><span>The Grand Budapest Hotel</span><small>2014</small></button>
+</div></aside>
+<section class="panel latest-panel"><div class="panel-title"><span>▶ &nbsp;LATEST ESSAYS</span><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
+<div class="essay-list latest-essay-list" id="latestEssayList"><div class="empty-state">NO PUBLISHED ESSAYS YET</div></div></section>
+</div>
+
+
+
+<div class="middle-grid">
+<section class="panel"><div class="panel-title"><span>▶ &nbsp;FILM INDEX / SELECTED</span><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
+<div class="film-index-content"><div class="film-marquee"><div class="film-track" id="filmTrack">
+<a class="film-card" href="criticism/blade-runner-2049.html"><div class="poster"><span class="number">001</span><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=600&q=85" alt="Blade Runner 2049"></div><h3>Blade Runner 2049</h3><p class="mono">2017 / DENIS VILLENEUVE</p></a>
+<a class="film-card" href="films/"><div class="poster"><span class="number">002</span><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600&q=85" alt="In the Mood for Love"></div><h3>In the Mood for Love</h3><p class="mono">2000 / WONG KAR-WAI</p></a>
+<a class="film-card" href="films/"><div class="poster"><span class="number">003</span><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=85" alt="Her"></div><h3>Her</h3><p class="mono">2013 / SPIKE JONZE</p></a>
+<a class="film-card" href="films/"><div class="poster"><span class="number">004</span><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=85" alt="The Grand Budapest Hotel"></div><h3>The Grand Budapest Hotel</h3><p class="mono">2014 / WES ANDERSON</p></a>
+<a class="film-card" href="films/"><div class="poster"><span class="number">005</span><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&q=85" alt="Parasite"></div><h3>Parasite</h3><p class="mono">2019 / BONG JOON-HO</p></a>
+<a class="film-card" href="films/"><div class="poster"><span class="number">006</span><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=85" alt="Chungking Express"></div><h3>Chungking Express</h3><p class="mono">1994 / WONG KAR-WAI</p></a>
+</div></div></section>
+<section class="panel music-panel"><div class="panel-title"><span>▶ &nbsp;FILM MUSIC &nbsp;//&nbsp; ORIGINAL SOUNDTRACKS</span><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
+<div class="music-content">
+  <div class="music-art" id="musicArt"><div class="art-placeholder">FILM<br>SOUNDTRACK<br>ARCHIVE</div></div>
+  <div class="music-main">
+    <div class="music-now-playing">
+      <h3 class="music-track-title" id="musicTrackTitle">SELECT A SOUNDTRACK</h3>
+      <p class="music-track-meta" id="musicTrackMeta">FILM MUSIC ARCHIVE / READY</p>
+    </div>
+    <div class="music-controls">
+      <button id="prevTrack" aria-label="Bài trước">◀◀</button>
+      <button id="togglePlayback" aria-label="Phát hoặc tạm dừng">▶</button>
+      <button id="nextTrack" aria-label="Bài tiếp theo">▶▶</button>
+      <span class="music-time" id="currentTime">00:00</span>
+      <input class="progress" type="range" id="musicProgress" min="0" max="100" value="0" aria-label="Tiến trình phát nhạc">
+      <span class="music-time" id="totalTime">00:00</span>
+    </div>
+    <div class="music-list" id="musicList"><div class="empty-state">Đang tải music/content.json…</div></div>
+    <div class="music-status" id="musicStatus">Chọn một bản nhạc để bắt đầu phát.</div>
+  </div>
+</div>
+<audio id="musicAudio" preload="metadata"></audio></section>
+</div>
+<section class="panel gallery-panel"><div class="panel-title"><span>▶ &nbsp;ACTORS GALLERY &nbsp;//&nbsp; 24 ICONIC ACTORS</span><span class="panel-controls"><button data-panel-action="lower" aria-label="Hạ bảng">↓</button><button data-panel-action="expand" aria-label="Phóng to bảng">□</button><button data-panel-action="replay" aria-label="Ẩn rồi hiện lại bảng">×</button></span></div>
+<div class="gallery-grid" id="actorGallery"><div class="empty-state" style="grid-column:1/-1">Đang tải images-gallery/content.json…</div></div>
+<div class="gallery-note"><span class="slash">/</span><blockquote>“Điện ảnh, với tôi, là một cách để lưu giữ những cảm xúc đã từng chạm đến mình.”</blockquote></div></section>
+
+<!-- Cinematic note 02: content and GIF are managed in images-gallery/content.json -->
+<section class="cinema-notes" id="cinemaNotesBottom" aria-label="Cinematic note 02">
+  <div class="cinema-notes-empty">Đang tải CINEMA NOTE 02…</div>
+</section>
+</main>
+<footer><div class="mono footer-brand">THE CINEMA ARCHIVE &nbsp; // &nbsp; EST. 2026</div><div class="mono footer-links">FILM ESSAYS &nbsp; / &nbsp; FILMMAKING &nbsp; / &nbsp; DIRECTORS &nbsp; / &nbsp; FILM QUOTES</div></footer>
+</div>
+<div class="actor-modal" id="actorModal" aria-hidden="true">
+  <div class="actor-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="actorModalName" aria-describedby="actorModalBio">
+    <button class="actor-modal-close" id="actorModalClose" type="button" aria-label="Đóng cửa sổ">×</button>
+    <div class="actor-modal-image"><img id="actorModalImage" src="" alt=""></div>
+    <div class="actor-modal-copy">
+      <p class="actor-modal-kicker" id="actorModalKicker">ACTORS ARCHIVE / PROFILE</p>
+      <h2 class="actor-modal-name" id="actorModalName"></h2>
+      <div class="actor-modal-rule"></div>
+      <p class="actor-modal-bio" id="actorModalBio"></p>
+      <div class="actor-modal-index" id="actorModalIndex"></div>
+    </div>
+  </div>
+</div>
+<script>
+const quoteLibrary={
+ blade:{quote:"“All those moments will be lost in time, like tears in rain.”",attribution:"— BLADE RUNNER 2049 (2017)"},
+ mood:{quote:"“We won't be like them.”",attribution:"— IN THE MOOD FOR LOVE (2000)"},
+ her:{quote:"“Sometimes I think I have felt everything I'm ever gonna feel.”",attribution:"— HER (2013)"},
+ budapest:{quote:"“There are still faint glimmers of civilization left in this barbaric slaughterhouse that was once known as humanity.”",attribution:"— THE GRAND BUDAPEST HOTEL (2014)"}
+};
+const quoteText=document.getElementById("quoteText"),quoteAttribution=document.getElementById("quoteAttribution"),filmButtons=document.querySelectorAll(".film-choice");
+filmButtons.forEach(button=>button.addEventListener("click",()=>{const selected=quoteLibrary[button.dataset.film];if(!selected)return;quoteText.textContent=selected.quote;quoteAttribution.textContent=selected.attribution;filmButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));}));
+document.querySelectorAll(".panel-controls button").forEach(button=>button.addEventListener("click",()=>{const panel=button.closest(".panel"),classes=["panel-lowered","panel-expanded","panel-replaying"],action=button.dataset.panelAction;panel.classList.remove(...classes);void panel.offsetWidth;if(action==="lower")panel.classList.add("panel-lowered");if(action==="expand")panel.classList.add("panel-expanded");if(action==="replay")panel.classList.add("panel-replaying");setTimeout(()=>panel.classList.remove(...classes),1300);}));
+const filmTrack=document.getElementById("filmTrack");filmTrack.insertAdjacentHTML("beforeend",filmTrack.innerHTML);
+
+// GALLERY: records are managed in images-gallery/content.json.
+const actorGallery=document.getElementById("actorGallery");
+const actorModal=document.getElementById("actorModal");
+const actorModalClose=document.getElementById("actorModalClose");
+const actorModalImage=document.getElementById("actorModalImage");
+const actorModalName=document.getElementById("actorModalName");
+const actorModalBio=document.getElementById("actorModalBio");
+const actorModalKicker=document.getElementById("actorModalKicker");
+const actorModalIndex=document.getElementById("actorModalIndex");
+let lastFocusedActor=null;
+
+function openActorModal(actor,index){
+  if(!actor||!actor.name||!actor.image)return;
+  lastFocusedActor=document.activeElement;
+  actorModalImage.src=actor.image;
+  actorModalImage.alt=actor.name;
+  actorModalName.textContent=actor.name;
+  actorModalBio.textContent=actor.description||"Biography coming soon.";
+  actorModalKicker.textContent="ACTORS ARCHIVE / PROFILE";
+  actorModalIndex.textContent="ARCHIVE ENTRY / "+String(index+1).padStart(2,"0")+" — 24";
+  actorModal.classList.add("is-open");
+  actorModal.setAttribute("aria-hidden","false");
+  document.body.classList.add("modal-open");
+  actorModalClose.focus();
+}
+let actorModalClosing=false;
+function closeActorModal(){
+  if(!actorModal.classList.contains("is-open")||actorModalClosing)return;
+  actorModalClosing=true;
+  actorModal.classList.add("is-closing");
+  actorModal.classList.remove("is-open");
+  actorModal.setAttribute("aria-hidden","true");
+  document.body.classList.remove("modal-open");
+  window.setTimeout(()=>{
+    actorModal.classList.remove("is-closing");
+    actorModalImage.src="";
+    actorModalClosing=false;
+    if(lastFocusedActor&&typeof lastFocusedActor.focus==="function")lastFocusedActor.focus();
+  },600);
+}
+actorModalClose.addEventListener("click",closeActorModal);
+actorModal.addEventListener("click",event=>{if(event.target===actorModal)closeActorModal();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeActorModal();});
+
+function renderActors(actors){
+  actorGallery.innerHTML="";
+  actors.slice(0,24).forEach((actor,index)=>{
+    const card=document.createElement("button");
+    card.type="button";
+    card.className="actor-card";
+    card.setAttribute("aria-label","Xem thông tin "+(actor.name||"diễn viên"));
+    card.disabled=!(actor.name&&actor.image);
+    if(actor.image){
+      const img=document.createElement("img");
+      img.src=actor.image;
+      img.alt=actor.name||"Actor "+(index+1);
+      img.loading="lazy";
+      img.onerror=()=>{img.style.display="none";};
+      card.append(img);
+    }else{
+      const placeholder=document.createElement("span");
+      placeholder.className="actor-placeholder";
+      placeholder.textContent="IMAGE "+String(index+1).padStart(2,"0");
+      card.append(placeholder);
+    }
+    const number=document.createElement("span");
+    number.className="actor-number";
+    number.textContent=String(index+1).padStart(2,"0");
+    card.append(number);
+    card.dataset.searchText=[actor.name,actor.description].join(" ");
+    card.addEventListener("click",()=>openActorModal(actor,index));
+    actorGallery.append(card);
+  });
+  for(let i=actors.length;i<24;i++){
+    const card=document.createElement("div");
+    card.className="actor-card";
+    card.setAttribute("aria-hidden","true");
+    const number=document.createElement("span");
+    number.className="actor-number";
+    number.textContent=String(i+1).padStart(2,"0");
+    const placeholder=document.createElement("span");
+    placeholder.className="actor-placeholder";
+    placeholder.textContent="ADD ACTOR";
+    card.append(number,placeholder);
+    actorGallery.append(card);
+  }
+}
+
+function renderCinemaNote(container,note,index){
+  if(!note){container.hidden=true;return;}
+  container.innerHTML="";
+  const card=document.createElement("article");
+  card.className="cinema-note"+(index==="02"?" is-reversed":"");
+  const media=document.createElement("div");
+  media.className="cinema-note-media";
+  const image=document.createElement("img");
+  image.src=note.image||"";
+  image.alt=note.alt||note.title||"Cinematic GIF";
+  image.loading="lazy";
+  image.onerror=()=>{
+    media.innerHTML="";
+    const fallback=document.createElement("div");
+    fallback.className="cinema-notes-empty";
+    fallback.textContent="Không tải được GIF: "+(note.image||"chưa khai báo đường dẫn ảnh");
+    media.append(fallback);
+  };
+  media.append(image);
+  const copy=document.createElement("div");
+  copy.className="cinema-note-copy";
+  const eyebrow=document.createElement("p");
+  eyebrow.className="cinema-note-eyebrow";
+  eyebrow.textContent=note.eyebrow||("CINEMA NOTE / "+index);
+  const title=document.createElement("h2");
+  title.className="cinema-note-title";
+  title.textContent=note.title||"Untitled note";
+  const body=document.createElement("p");
+  body.className="cinema-note-text";
+  body.textContent=note.text||"";
+  copy.append(eyebrow,title,body);
+  if(note.link&&note.link!=="#"){
+    const link=document.createElement("a");
+    link.className="cinema-note-link";
+    link.href=note.link;
+    link.textContent=note.linkText||"READ NOTE →";
+    copy.append(link);
+  }
+  card.append(media,copy);
+  container.append(card);
+  container.hidden=false;
+}
+
+function renderCinemaNotes(notes){
+  const top=document.getElementById("cinemaNotesTop");
+  const bottom=document.getElementById("cinemaNotesBottom");
+  const topNote=notes.find(note=>note.position==="top")||notes[0];
+  const bottomNote=notes.find(note=>note.position==="bottom")||notes[1];
+  renderCinemaNote(top,topNote,"01");
+  renderCinemaNote(bottom,bottomNote,"02");
+}
+
+async function loadGalleryContent(){
+  try{
+    const response=await fetch("images-gallery/content.json",{cache:"no-store"});
+    if(!response.ok)throw Error("Không tìm thấy images-gallery/content.json (HTTP "+response.status+").");
+    const data=await response.json();
+    // Supports the original V7 array format and the expanded object format.
+    const actors=Array.isArray(data)?data:(Array.isArray(data.actors)?data.actors:[]);
+    const notes=Array.isArray(data.cinemaNotes)?data.cinemaNotes:[];
+    renderActors(actors);
+    renderCinemaNotes(notes);
+    if(!notes.length){
+      document.getElementById("cinemaNotesTop").hidden=true;
+      document.getElementById("cinemaNotesBottom").hidden=true;
+    }
+  }catch(error){
+    actorGallery.innerHTML='<div class="empty-state" style="grid-column:1/-1">Chưa tải được gallery: '+error.message+'. Kiểm tra images-gallery/content.json.</div>';
+    document.getElementById("cinemaNotesTop").hidden=true;
+    document.getElementById("cinemaNotesBottom").hidden=true;
+  }
+}
+
+// MUSIC: metadata in music/content.json; audio files in music/music-film/.
+const musicList=document.getElementById("musicList"),audio=document.getElementById("musicAudio"),status=document.getElementById("musicStatus"),toggle=document.getElementById("togglePlayback"),progress=document.getElementById("musicProgress");
+const currentTime=document.getElementById("currentTime"),totalTime=document.getElementById("totalTime"),musicArt=document.getElementById("musicArt"),musicTrackTitle=document.getElementById("musicTrackTitle"),musicTrackMeta=document.getElementById("musicTrackMeta");let tracks=[],activeTrack=-1;
+function timeString(value){if(!Number.isFinite(value)||value<0)return"00:00";return String(Math.floor(value/60)).padStart(2,"0")+":"+String(Math.floor(value%60)).padStart(2,"0");}
+function renderTracks(){musicList.innerHTML="";if(!tracks.length){musicList.innerHTML='<div class="empty-state">Chưa có bài hát. Thêm dữ liệu vào music/content.json.</div>';return;}tracks.forEach((track,index)=>{const button=document.createElement("button");button.type="button";button.className="track-row"+(index===activeTrack?" active":"");const play=document.createElement("span");play.className="track-play";play.textContent=index===activeTrack&&!audio.paused?"Ⅱ":"▶";const name=document.createElement("span");name.className="track-name";name.textContent=(track.title||"Untitled")+" — "+(track.film||"Unknown film")+(track.artist?" · "+track.artist:"");const duration=document.createElement("span");duration.className="track-duration";duration.textContent=track.duration||"";button.append(play,name,duration);button.dataset.searchText=[track.title,track.film,track.artist].join(" ");button.addEventListener("click",()=>playTrack(index));musicList.append(button);});}
+async function loadMusic(){
+  try{
+    const response=await fetch("music/content.json",{cache:"no-store"});
+    if(!response.ok)throw Error("Không tìm thấy music/content.json (HTTP "+response.status+").");
+    const raw=await response.text();
+    let data;
+    try{data=JSON.parse(raw);}catch(parseError){throw Error("Nội dung music/content.json không phải JSON hợp lệ. Kiểm tra dấu ngoặc, dấu phẩy và dấu nháy kép.");}
+    if(!Array.isArray(data))throw Error("JSON nhạc phải là một mảng bắt đầu bằng [ và kết thúc bằng ].");
+    tracks=data;
+    renderTracks();
+    status.textContent=tracks.length?tracks.length+" bản nhạc đã sẵn sàng.":"Chưa có bài hát trong thư viện.";
+  }catch(error){
+    musicList.innerHTML='<div class="empty-state">Không tải được thư viện nhạc. '+error.message+'</div>';
+    status.textContent="Kiểm tra music/content.json và đường dẫn file âm thanh.";
+  }
+}
+async function playTrack(index){
+  if(index<0||index>=tracks.length)return;
+  activeTrack=index;
+  const track=tracks[index];
+  audio.src=track.file||"";
+  audio.load();
+  musicTrackTitle.textContent=track.title||"UNTITLED TRACK";
+  musicTrackMeta.textContent=[track.film,track.artist].filter(Boolean).join(" / ")||"FILM MUSIC ARCHIVE";
+  status.textContent="Đang chuẩn bị phát…";
+  if(track.cover){
+    musicArt.innerHTML="";
+    const cover=document.createElement("img");
+    cover.src=track.cover;
+    cover.alt="Artwork "+(track.film||"soundtrack");
+    musicArt.append(cover);
+  }else{
+    musicArt.innerHTML='<div class="art-placeholder">FILM<br>SOUNDTRACK<br>ARCHIVE</div>';
+  }
+  renderTracks();
+  try{
+    await audio.play();
+    toggle.textContent="Ⅱ";
+    status.textContent="NOW PLAYING";
+  }catch(error){
+    toggle.textContent="▶";
+    status.textContent="Không phát được file. Kiểm tra đường dẫn: "+(track.file||"chưa có file");
+  }
+}
+toggle.addEventListener("click",async()=>{if(activeTrack===-1){if(tracks.length)await playTrack(0);return;}if(audio.paused){try{await audio.play();toggle.textContent="Ⅱ";}catch(e){status.textContent="Không thể phát file nhạc.";}}else{audio.pause();toggle.textContent="▶";}renderTracks();});
+document.getElementById("prevTrack").addEventListener("click",()=>{if(tracks.length)playTrack((activeTrack-1+tracks.length)%tracks.length);});
+document.getElementById("nextTrack").addEventListener("click",()=>{if(tracks.length)playTrack((activeTrack+1)%tracks.length);});
+audio.addEventListener("timeupdate",()=>{currentTime.textContent=timeString(audio.currentTime);totalTime.textContent=timeString(audio.duration);if(Number.isFinite(audio.duration)&&audio.duration>0)progress.value=audio.currentTime/audio.duration*100;});
+audio.addEventListener("play",()=>{toggle.textContent="Ⅱ";renderTracks();});audio.addEventListener("pause",()=>{toggle.textContent="▶";renderTracks();});audio.addEventListener("ended",()=>{if(tracks.length)playTrack((activeTrack+1)%tracks.length);});
+progress.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number(progress.value)/100*audio.duration;});
+
+// HOME ARTICLE REGISTRY
+// Home is the source of truth while the Essays section is still being built.
+// status: "published" -> Latest Essays; status: "future" -> Future Essays.
+const homeArticles=[
+  {
+    title:"Ánh sáng như một nhân vật",
+    category:"FILMMAKING",
+    meta:"15 MIN",
+    status:"future",
+    statusLabel:"COMING SOON",
+    description:"Một bài viết về cách ánh sáng định hình cảm xúc và ngôn ngữ hình ảnh trong điện ảnh.",
+    image:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400&q=90",
+    href:"filmmaking/"
+  },
+  {
+    title:"Sức mạnh của sự tĩnh lặng trong điện ảnh",
+    category:"CRITICISM",
+    meta:"12 MIN",
+    status:"future",
+    statusLabel:"IN DEVELOPMENT",
+    description:"Một khảo sát về nhịp điệu, khoảng lặng và sức mạnh của những điều không được nói ra.",
+    image:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=85",
+    href:"criticism/"
+  },
+  {
+    title:"Wong Kar-wai: Những mảnh ký ức rời rạc",
+    category:"DIRECTORS",
+    meta:"18 MIN",
+    status:"future",
+    statusLabel:"PLANNED",
+    description:"Những ghi chép về ký ức, thời gian và phong cách hình ảnh của Wong Kar-wai.",
+    image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500&q=85",
+    href:"directors/"
+  }
+];
+
+const publishedEssays=homeArticles.filter(article=>article.status==="published");
+
+function renderFeaturedEssay(article){
+  if(!article)return;
+  document.getElementById("featuredImageLink").href=article.href;
+  document.getElementById("featuredImage").src=article.image;
+  document.getElementById("featuredImage").alt=article.title;
+  document.getElementById("featuredNumber").textContent="EDITOR'S SELECTION / FEATURED";
+  document.getElementById("featuredTitle").textContent=article.title;
+  document.getElementById("featuredCategory").textContent=article.category;
+  document.getElementById("featuredMeta").textContent=article.meta+" · "+(article.statusLabel||"");
+  document.getElementById("featuredDescription").textContent=article.description;
+  document.getElementById("featuredReadLink").href=article.href;
+}
+renderFeaturedEssay(homeArticles[0]);
+
+function renderEssayRows(container,articles,emptyMessage){
+  container.innerHTML="";
+  if(!articles.length){
+    const empty=document.createElement("div");
+    empty.className="empty-state";
+    empty.textContent=emptyMessage;
+    container.append(empty);
+    return;
+  }
+  articles.forEach(article=>{
+    const link=document.createElement("a");
+    link.className="essay-row";
+    link.href=article.href;
+
+    const thumb=document.createElement("div");
+    thumb.className="essay-thumb";
+    const image=document.createElement("img");
+    image.src=article.image;
+    image.alt=article.title;
+    thumb.append(image);
+
+    const copy=document.createElement("div");
+    const title=document.createElement("h2");
+    title.textContent=article.title;
+    const meta=document.createElement("p");
+    meta.className="mono";
+    meta.textContent=article.category+" · "+article.meta+" · "+(article.status==="published"?"PUBLISHED":(article.statusLabel||"COMING SOON"));
+
+    copy.append(title,meta);
+    link.append(thumb,copy);
+    link.dataset.searchText=[article.title,article.category,article.description].join(" ");
+    container.append(link);
+  });
+}
+
+renderEssayRows(
+  document.getElementById("latestEssayList"),
+  publishedEssays,
+  "NO PUBLISHED ESSAYS YET — Các bài đã xuất bản sẽ xuất hiện tại đây."
+);
+// Search suggestions are article-only and appear below the search field.
+const searchInput=document.getElementById("searchInput");
+const searchResults=document.getElementById("searchResults");
+const clearSearch=document.getElementById("clearSearch");
+
+function renderSearchResults(){
+  const query=searchInput.value.trim().toLocaleLowerCase("vi");
+  searchResults.innerHTML="";
+  if(!query){
+    searchResults.hidden=true;
+    return;
+  }
+
+  const matches=homeArticles.filter(article=>{
+    const searchable=[article.title,article.category,article.meta,article.description].join(" ").toLocaleLowerCase("vi");
+    return searchable.includes(query);
+  });
+
+  const heading=document.createElement("div");
+  heading.className="search-results-heading";
+  heading.textContent=matches.length+" ARTICLE"+(matches.length===1?"":"S")+" FOUND";
+  searchResults.append(heading);
+
+  if(!matches.length){
+    const empty=document.createElement("div");
+    empty.className="search-no-results";
+    empty.textContent="Không tìm thấy bài viết phù hợp.";
+    searchResults.append(empty);
+  }else{
+    matches.forEach(article=>{
+      const link=document.createElement("a");
+      link.className="search-result";
+      link.href=article.href;
+      const copy=document.createElement("span");
+      const title=document.createElement("strong");
+      title.textContent=article.title;
+      const meta=document.createElement("small");
+      meta.textContent=article.category+" · "+article.meta;
+      copy.append(title,meta);
+      const arrow=document.createElement("span");
+      arrow.className="search-result-arrow";
+      arrow.textContent="↗";
+      link.append(copy,arrow);
+      searchResults.append(link);
+    });
+  }
+  searchResults.hidden=false;
+}
+
+searchInput.addEventListener("input",renderSearchResults);
+clearSearch.addEventListener("click",()=>{
+  searchInput.value="";
+  renderSearchResults();
+  searchInput.focus();
+});
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".search-wrap"))searchResults.hidden=true;
+});
+searchInput.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    searchResults.hidden=true;
+    searchInput.blur();
+  }
+});
+
+loadGalleryContent();loadMusic();
+
+// MATRIX RAIN + CYBERPUNK LOADER
+(function(){
+  const canvas=document.getElementById("matrixRain");
+  const loader=document.getElementById("archiveLoader");
+  const percent=document.getElementById("loaderPercent");
+  if(!canvas)return;
+  const context=canvas.getContext("2d");
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width=0,height=0,columns=0,drops=[];
+  const glyphs="アカサタナハマヤラワ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const fontSize=13;
+  function resizeMatrix(){
+    const ratio=Math.min(window.devicePixelRatio||1,1.5);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.floor(width*ratio);canvas.height=Math.floor(height*ratio);
+    canvas.style.width=width+"px";canvas.style.height=height+"px";
+    context.setTransform(ratio,0,0,ratio,0,0);
+    columns=Math.ceil(width/fontSize);
+    drops=Array.from({length:columns},()=>Math.random()*-(height/fontSize));
+  }
+  function drawMatrix(){
+    context.fillStyle="rgba(8,11,24,.075)";context.fillRect(0,0,width,height);
+    context.font=fontSize+"px monospace";
+    for(let i=0;i<drops.length;i++){
+      const character=glyphs.charAt(Math.floor(Math.random()*glyphs.length));
+      const x=i*fontSize,y=drops[i]*fontSize;
+      context.fillStyle=Math.random()>.965?"rgba(255,85,206,.9)":"rgba(100,234,255,.72)";
+      context.fillText(character,x,y);
+      if(y>height&&Math.random()>.975)drops[i]=0;
+      drops[i]+=.42+Math.random()*.34;
+    }
+  }
+  resizeMatrix();
+  if(!reducedMotion){
+    let lastFrame=0;
+    function animateMatrix(timestamp){
+      if(timestamp-lastFrame>55){drawMatrix();lastFrame=timestamp;}
+      window.requestAnimationFrame(animateMatrix);
+    }
+    window.requestAnimationFrame(animateMatrix);
+  }
+  window.addEventListener("resize",resizeMatrix,{passive:true});
+  if(loader){
+    let value=0;const started=Date.now();
+    const progressTimer=window.setInterval(()=>{
+      value=Math.min(96,value+Math.ceil(Math.random()*9));
+      if(percent)percent.textContent=value+"%";
+    },95);
+    let dismissed=false;
+    function dismissLoader(){
+      if(dismissed)return;dismissed=true;
+      const elapsed=Date.now()-started;
+      window.setTimeout(()=>{
+        window.clearInterval(progressTimer);
+        if(percent)percent.textContent="100%";
+        loader.classList.add("is-hidden");
+        window.setTimeout(()=>loader.remove(),750);
+      },Math.max(0,850-elapsed));
+    }
+    if(document.readyState==="complete")dismissLoader();
+    else{
+      window.addEventListener("load",dismissLoader,{once:true});
+      window.setTimeout(dismissLoader,3200);
+    }
+  }
+})();
+
+</script>
+</body>
+</html>
