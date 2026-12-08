@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="THE CINEMA ARCHIVE — Film criticism and essays.">
+<title>Essays — THE CINEMA ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b18;--panel:#0d1427;--ink:#edf5ff;--muted:#9aa9c2;--line:rgba(111,218,255,.42);--soft:rgba(111,218,255,.2);--cyan:#64eaff;--pink:#ff55ce;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"DM Mono",monospace;--page:1440px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 18% 10%,rgba(71,45,147,.23),transparent 33%),radial-gradient(ellipse at 90% 35%,rgba(0,169,220,.12),transparent 28%),linear-gradient(180deg,#080b18,#0a1020 58%,#080b18);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.09;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(173,220,255,.2) 4px);mix-blend-mode:screen}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(var(--page),calc(100% - 42px));margin:auto}.mono{font:10px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.window-bar{min-height:34px;border:1px solid var(--line);border-bottom:0;margin-top:10px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:rgba(10,15,31,.94);gap:12px}.window-brand,.window-meta,.window-controls{display:flex;align-items:center;gap:5px}.window-brand{color:#dcecff;font:11px var(--mono)}.pixel{width:10px;height:10px;background:var(--cyan);box-shadow:15px 0 var(--pink);margin-right:12px}.window-meta{color:#d0d9e9;font:10px var(--mono)}
+.window-controls button,.panel-controls button{width:17px;height:16px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--cyan);color:var(--cyan);background:rgba(100,234,255,.04);font:11px var(--mono);cursor:pointer;transition:.2s}.window-controls button:last-child,.panel-controls button:last-child{border-color:var(--pink);color:var(--pink)}.window-controls button:hover,.panel-controls button:hover{color:#080b18;border-color:var(--pink);background:var(--pink);transform:translateY(-2px) scale(1.08);box-shadow:0 0 10px rgba(255,85,206,.5)}
+.masthead{min-height:190px;border:1px solid var(--line);display:grid;grid-template-columns:1.05fr 1.1fr .82fr;align-items:center;gap:28px;padding:20px 30px;background:linear-gradient(100deg,rgba(13,18,39,.96),rgba(10,15,31,.8));position:relative;overflow:hidden}.masthead:after{content:"";position:absolute;width:340px;height:170px;left:12%;bottom:-130px;border:1px solid rgba(255,85,206,.65);border-radius:50%;transform:rotate(-12deg)}
+.logo{font:italic 600 clamp(34px,5vw,68px)/.82 var(--sans);letter-spacing:-.08em;text-transform:uppercase;transform:skewX(-7deg);position:relative;z-index:1}.logo span{display:block}.logo span:nth-child(2){color:var(--pink);padding-left:16px}.logo span:nth-child(3){color:#eaf5ff}
+.masthead-image{height:108px;border:1px solid var(--line);overflow:hidden;position:relative}.masthead-image img{width:100%;height:100%;object-fit:cover}.masthead-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,218,255,.2),rgba(255,50,180,.22));mix-blend-mode:screen}
+.masthead-info{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:end;gap:10px;min-width:0;position:relative;z-index:1;height:100%}.masthead-description{border-left:1px solid var(--soft);padding-left:18px;color:#d3dfef;font:10px/1.55 var(--mono);text-transform:uppercase;min-width:0;align-self:center}.barcode{width:122px;max-width:100%;height:20px;margin-top:11px;background:repeating-linear-gradient(90deg,#e8f6ff 0 2px,transparent 2px 4px,#e8f6ff 4px 5px,transparent 5px 8px)}.masthead-mascot{display:block;position:absolute;right:0;bottom:-20px;width:132px;height:170px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 11px rgba(255,85,206,.32));pointer-events:none}
+.navigation{border:1px solid var(--line);border-top:0;background:rgba(14,19,39,.96)}.nav-inner{display:flex;align-items:stretch;justify-content:space-between;gap:14px}.nav-links{display:flex;flex:1;min-width:0}.nav-links a{min-height:46px;display:flex;align-items:center;padding:0 18px;color:#dbe8f7;font:11px var(--mono);text-transform:uppercase;border-right:1px solid rgba(100,234,255,.09);white-space:nowrap}.nav-links a b{color:var(--pink);font-weight:400;margin-right:9px}.nav-links a:hover,.nav-links a.active{color:var(--pink);background:rgba(255,85,206,.09);box-shadow:inset 0 -3px var(--pink)}
+.search-wrap{align-self:center;width:min(255px,30%);margin:0 10px}.search-box{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 10px}.search-box:focus-within{border-color:var(--pink)}.search-box input{width:100%;min-width:0;border:0;outline:0;color:var(--ink);background:transparent;font:10px var(--mono)}.search-box input::placeholder{color:#c5d7e9}.search-box button{border:0;color:var(--pink);background:transparent;cursor:pointer;font:17px var(--mono)}.search-box span{color:var(--cyan)}
+.essays-intro{min-height:142px;margin-top:17px;padding:16px 20px 16px 28px;display:grid;grid-template-columns:.95fr 36px 1.05fr .95fr;align-items:center;gap:22px;overflow:hidden;border:1px solid rgba(255,85,206,.72);background:linear-gradient(105deg,rgba(13,20,39,.98),rgba(8,13,28,.94));box-shadow:0 0 18px rgba(255,85,206,.08)}.intro-kicker{margin:0 0 9px;color:var(--cyan);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.intro-title{margin:0;color:#f2f5ff;font:italic 600 clamp(34px,5vw,58px)/.95 var(--serif);letter-spacing:-.045em}.intro-slash{height:78px;width:2px;justify-self:center;background:var(--pink);transform:skewX(-30deg);box-shadow:0 0 12px rgba(255,85,206,.5)}.intro-description{margin:0;color:#d7e0ef;font:italic 500 15px/1.55 var(--serif)}.intro-image{height:92px;overflow:hidden;border:1px solid var(--line)}.intro-image img{width:100%;height:100%;object-fit:cover}
+.archive-layout{margin-top:17px;display:grid;grid-template-columns:264px minmax(0,1fr);align-items:stretch;gap:17px}.panel{min-width:0;border:1px solid var(--line);background:linear-gradient(145deg,rgba(13,20,39,.96),rgba(8,13,28,.96));box-shadow:0 0 16px rgba(100,234,255,.07)}.clock-panel{border-color:rgba(255,85,206,.72);box-shadow:0 0 18px rgba(255,85,206,.09)}.panel-title{min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 9px;border-bottom:1px solid var(--line);color:var(--cyan);background:rgba(100,234,255,.055);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}.clock-panel .panel-title{color:var(--pink);border-color:rgba(255,85,206,.45);background:rgba(255,85,206,.08)}.panel-controls{display:flex;gap:5px}
+.clock-content{padding:14px}.clock-display{min-height:138px;padding:13px 11px;position:relative;overflow:hidden;border:1px solid rgba(100,234,255,.55);background:linear-gradient(90deg,rgba(4,18,35,.94),rgba(3,13,29,.82))}.clock-display:after{content:"01001001 01000011 01010100";position:absolute;top:9px;right:-22px;width:120px;color:rgba(100,234,255,.13);font:8px/1.8 var(--mono);writing-mode:vertical-rl;letter-spacing:.3em}.clock-location{margin:0 0 3px;color:var(--cyan);font:10px var(--mono)}.clock-label{margin:0;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.clock-time{margin:12px 0 8px;color:var(--cyan);font:500 clamp(25px,3vw,39px)/1 var(--mono);letter-spacing:.025em;text-shadow:0 0 8px rgba(100,234,255,.8),0 0 22px rgba(100,234,255,.35);white-space:nowrap}.clock-date{margin:0;color:#d7e8f7;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.matrix-screen{height:255px;margin-top:13px;position:relative;overflow:hidden;border:1px solid rgba(255,85,206,.48);background:#050d1b}.matrix-screen:before,.matrix-screen:after{content:"";width:23px;height:23px;position:absolute;z-index:2;pointer-events:none}.matrix-screen:before{top:9px;left:9px;border-top:2px solid var(--pink);border-left:2px solid var(--pink)}.matrix-screen:after{right:9px;bottom:9px;border-right:2px solid var(--pink);border-bottom:2px solid var(--pink)}#matrixCanvas{width:100%;height:100%;display:block;opacity:.8}
+.system-readout{margin-top:13px;padding:11px 12px;border:1px solid rgba(100,234,255,.55);background:rgba(4,16,31,.82)}.system-line{margin:0 0 6px;color:#dbe9f8;font:9px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase}.system-line:last-of-type{margin-bottom:0}.system-line span{color:var(--cyan)}.system-line em{color:var(--pink);font-style:normal}.system-bars{height:17px;margin-top:11px;display:flex;align-items:end;gap:3px}.system-bars i{flex:1;height:var(--bar-height);background:var(--pink);box-shadow:0 0 6px rgba(255,85,206,.35)}
+.essay-panel{min-width:0}.essay-heading{color:var(--cyan);font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase}.essay-heading span{color:var(--pink)}.essay-count{color:var(--muted);font:9px var(--mono);white-space:nowrap}.essay-list{padding:9px 15px 10px}
+.essay-card{min-width:0;padding:9px 7px;display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;border-bottom:1px solid var(--soft);transition:background .28s,border-color .28s,box-shadow .28s,transform .28s}.essay-card:last-child{border-bottom:0}.essay-card:before{content:"";position:absolute;inset:3px 0;z-index:0;border:1px solid transparent;pointer-events:none;transition:.28s}.essay-card:hover,.essay-card:focus-within{z-index:1;background:linear-gradient(90deg,rgba(255,85,206,.055),rgba(100,234,255,.035));border-bottom-color:rgba(255,85,206,.5);box-shadow:0 0 16px rgba(255,85,206,.11),inset 0 0 18px rgba(100,234,255,.035);transform:translateY(-1px)}.essay-card:hover:before,.essay-card:focus-within:before{border-color:rgba(255,85,206,.62);box-shadow:0 0 10px rgba(255,85,206,.22),inset 0 0 12px rgba(100,234,255,.07)}
+.essay-thumb,.essay-copy,.essay-action{position:relative;z-index:1}.essay-thumb{height:100px;overflow:hidden;border:1px solid var(--line);background:#0a1020}.essay-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s,filter .45s}.essay-card:hover .essay-thumb img{transform:scale(1.045);filter:saturate(1.12) contrast(1.05)}.essay-category{margin:0 0 4px;color:var(--cyan);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}.essay-title{margin:0 0 5px;color:#f0f3ff;font:italic 500 clamp(16px,1.65vw,21px)/1.2 var(--serif)}.essay-title a:hover{color:#fff}.essay-description{margin:0 0 6px;color:#cbd7e9;font:11px/1.45 var(--sans)}.essay-meta{margin:0;color:var(--muted);font:8px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}.essay-action{align-self:end;padding:0 2px 5px;border-bottom:1px solid var(--pink);color:var(--pink);font:9px var(--mono);text-transform:uppercase;white-space:nowrap;transition:.25s}.essay-card:hover .essay-action{border-color:var(--cyan);color:var(--cyan);text-shadow:0 0 9px rgba(100,234,255,.6)}
+.empty-state{padding:35px 15px;color:var(--muted);font:10px/1.7 var(--mono);text-align:center}
+.pagination{min-height:66px;margin:10px 4px 0;display:flex;align-items:center;justify-content:center;gap:8px}.pagination:before,.pagination:after{content:"";height:1px;flex:1;background:var(--line)}.page-buttons{display:flex;align-items:center;justify-content:center;gap:7px}.page-button{min-width:36px;height:34px;padding:0 9px;border:1px solid rgba(100,234,255,.55);color:#dce8f6;background:rgba(10,18,35,.8);font:10px var(--mono);cursor:pointer;transition:.2s}.page-button:hover:not(:disabled){border-color:var(--pink);color:var(--pink);box-shadow:0 0 10px rgba(255,85,206,.2)}.page-button[aria-current=page]{border-color:var(--pink);color:#080b18;background:var(--pink);box-shadow:0 0 12px rgba(255,85,206,.3)}.page-button:disabled{opacity:.35;cursor:not-allowed}.page-ellipsis{padding:0 5px;color:var(--muted);font:12px var(--mono)}
+footer{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--cyan);padding:14px 0 20px;margin-top:28px}.footer-brand{color:var(--cyan)}.footer-links{text-align:right}
+@media(max-width:1050px){.masthead{grid-template-columns:.9fr 1.1fr}.masthead-info{display:none}.archive-layout{grid-template-columns:230px minmax(0,1fr);gap:12px}.essay-card{grid-template-columns:140px minmax(0,1fr)}.essay-action{grid-column:2;justify-self:start}}
+@media(max-width:760px){.shell{width:calc(100% - 24px)}.window-meta{display:none}.masthead{min-height:0;grid-template-columns:1fr;gap:15px;padding:18px}.logo{font-size:48px}.masthead-image{height:100px}.nav-inner{display:block;padding:0 9px 8px}.nav-links{overflow-x:auto}.nav-links a{min-height:43px;padding:0 11px;font-size:9px}.search-wrap{width:100%;margin:8px 0 0}.essays-intro{min-height:0;grid-template-columns:1fr 22px 1fr;gap:12px;padding:16px}.intro-image{display:none}.intro-description{font-size:13px}.intro-title{font-size:42px}.archive-layout{grid-template-columns:1fr}.clock-panel{order:2}.essay-panel{order:1}.clock-content{display:grid;grid-template-columns:1fr 1fr;gap:10px}.clock-display{min-height:125px}.matrix-screen{height:125px;margin:0}.system-readout{grid-column:1/-1;margin-top:0}.essay-card{grid-template-columns:120px minmax(0,1fr);gap:11px}.essay-thumb{height:82px}.essay-title{font-size:17px}.essay-description{font-size:10px}.essay-action{grid-column:2}footer{align-items:flex-start;flex-direction:column}.footer-links{text-align:left}}
+@media(max-width:480px){.essays-intro{grid-template-columns:1fr}.intro-slash{width:65px;height:2px;justify-self:start;transform:none}.clock-content{grid-template-columns:1fr}.matrix-screen{height:170px}.system-readout{grid-column:auto}.essay-list{padding:7px 9px}.essay-card{grid-template-columns:94px minmax(0,1fr);gap:9px;padding:9px 3px}.essay-thumb{height:76px}.essay-category{font-size:8px}.essay-title{font-size:15px}.essay-description{font-size:9px}.essay-meta{font-size:7px}.essay-action{font-size:8px}.page-buttons{gap:4px}.page-button{min-width:31px;height:31px;padding:0 6px}.pagination{gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="window-bar">
+    <div class="window-brand"><span class="pixel"></span>THE CINEMA ARCHIVE&nbsp; v1.0</div>
+    <div class="window-meta">A PERSONAL FILM ARCHIVE&nbsp; // &nbsp;EST. 2026</div>
+    <div class="window-controls"><button type="button" aria-label="Thu nhỏ">_</button><button type="button" aria-label="Phóng to">□</button><button type="button" aria-label="Đóng">×</button></div>
+  </div>
+
+  <header class="masthead">
+    <a class="logo" href="../" aria-label="THE CINEMA ARCHIVE — Trang chủ"><span>THE</span><span>CINEMA</span><span>ARCHIVE</span></a>
+    <div class="masthead-image"><img src="../images-gallery/images/archive-banner.jpg" alt="Cyberpunk anime city at dusk"></div>
+    <div class="masthead-info">
+      <div class="masthead-description">A personal archive<br>of film essays,<br>filmmaking, directors<br>and cinematic notes.<div class="barcode"></div></div>
+      <img class="masthead-mascot" src="../images-gallery/images/mascot.gif" alt="THE CINEMA ARCHIVE mascot" width="132" height="170" loading="eager" decoding="async">
+    </div>
+  </header>
+
+  <nav class="navigation" aria-label="Điều hướng chính">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a href="../"><b>[00]</b> Home</a>
+        <a class="active" href="./" aria-current="page"><b>[01]</b> Essays</a>
+        <a href="../filmmaking/"><b>[02]</b> Filmmaking</a>
+        <a href="../directors/"><b>[03]</b> Directors</a>
+        <a href="../films/"><b>[04]</b> Film Index</a>
+        <a href="../film-quotes/"><b>[05]</b> Film Quotes</a>
+      </div>
+      <div class="search-wrap">
+        <label class="search-box"><input type="search" id="essaySearch" placeholder="SEARCH ESSAYS..." aria-label="Tìm kiếm bài phê bình"><button id="clearSearch" type="button" aria-label="Xóa tìm kiếm">×</button><span aria-hidden="true">⌕</span></label>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="essays-intro" aria-labelledby="introTitle">
+      <div><p class="intro-kicker">FILM CRITICISM ARCHIVE&nbsp; // &nbsp;ESSAYS</p><h1 class="intro-title" id="introTitle">ESSAYS</h1></div>
+      <div class="intro-slash" aria-hidden="true"></div>
+      <p class="intro-description">Phê bình điện ảnh — phân tích nội dung, chủ đề, nhân vật và ngôn ngữ điện ảnh của các tác phẩm điện ảnh.</p>
+      <div class="intro-image"><img src="../images-gallery/images/essays-banner.jpg" alt="Không gian đô thị cyberpunk trong đêm"></div>
+    </section>
+
+    <div class="archive-layout">
+      <aside class="panel clock-panel" aria-label="Cinema Clock">
+        <div class="panel-title"><strong>▶ &nbsp;CINEMA CLOCK</strong><span class="panel-controls"><button type="button" aria-label="Hạ bảng">↓</button><button type="button" aria-label="Phóng to bảng">□</button><button type="button" aria-label="Đóng bảng">×</button></span></div>
+        <div class="clock-content">
+          <section class="clock-display">
+            <p class="clock-location">HANOI, VN (ICT)</p><p class="clock-label">CINEMA TIME</p>
+            <div class="clock-time" id="clockTime">00:00:00</div><p class="clock-date" id="clockDate">LOADING DATE...</p>
+          </section>
+          <div class="matrix-screen" aria-hidden="true"><canvas id="matrixCanvas"></canvas></div>
+          <section class="system-readout" aria-label="Trạng thái hệ thống">
+            <p class="system-line">&gt; SYSTEM&nbsp; // <span>TCA</span></p>
+            <p class="system-line">&gt; MODE&nbsp;&nbsp;&nbsp; : <span>ESSAYS</span></p>
+            <p class="system-line">&gt; SCOPE&nbsp;&nbsp; : <span>FILM CRITICISM</span></p>
+            <p class="system-line">&gt; STATUS&nbsp; : <em>ONLINE</em></p>
+            <p class="system-line">&gt; ENTRIES : <span id="entryCount">000</span></p>
+            <p class="system-line">&gt; NEXT SYNC: <span id="syncTimer">00:22:00</span></p>
+            <div class="system-bars" aria-hidden="true">
+              <i style="--bar-height:35%"></i><i style="--bar-height:65%"></i><i style="--bar-height:45%"></i><i style="--bar-height:90%"></i><i style="--bar-height:58%"></i><i style="--bar-height:78%"></i><i style="--bar-height:42%"></i><i style="--bar-height:100%"></i><i style="--bar-height:68%"></i><i style="--bar-height:85%"></i><i style="--bar-height:52%"></i><i style="--bar-height:74%"></i><i style="--bar-height:40%"></i><i style="--bar-height:94%"></i><i style="--bar-height:61%"></i><i style="--bar-height:82%"></i><i style="--bar-height:48%"></i><i style="--bar-height:70%"></i>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <section class="panel essay-panel" aria-labelledby="essayPanelTitle">
+        <div class="panel-title">
+          <div class="essay-heading" id="essayPanelTitle">▶ &nbsp;ALL ESSAYS&nbsp; <span>//</span>&nbsp; PAGE <span id="pageLabel">01</span></div>
+          <div class="essay-count" id="essayCount">0 PUBLISHED ENTRIES</div>
+        </div>
+        <div class="essay-list" id="essayList" aria-live="polite"><div class="empty-state">CONNECTING TO THE FILM CRITICISM ARCHIVE...</div></div>
+      </section>
+    </div>
+
+    <nav class="pagination" id="pagination" aria-label="Phân trang bài viết"><div class="page-buttons" id="pageButtons"></div></nav>
+  </main>
+
+  <footer><div class="mono footer-brand">THE CINEMA ARCHIVE &nbsp; // &nbsp; EST. 2026</div><div class="mono footer-links">FILM ESSAYS &nbsp; / &nbsp; FILMMAKING &nbsp; / &nbsp; DIRECTORS &nbsp; / &nbsp; FILM QUOTES</div></footer>
+</div>
+
+<script>
+/*
+  DATA FILE: essays/content.json
+  Only status: "published" records appear.
+  Six essays maximum per page.
+*/
+const ESSAYS_DATA_URL = "content.json";
+const ESSAYS_PER_PAGE = 6;
+
+const essayList = document.getElementById("essayList");
+const pageButtons = document.getElementById("pageButtons");
+const pageLabel = document.getElementById("pageLabel");
+const essayCount = document.getElementById("essayCount");
+const entryCount = document.getElementById("entryCount");
+const searchInput = document.getElementById("essaySearch");
+const clearSearch = document.getElementById("clearSearch");
+
+let publishedEssays = [];
+let currentPage = 1;
+let searchQuery = "";
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  const date = new Date(/^\\d{4}-\\d{2}-\\d{2}$/.test(value) ? value + "T12:00:00" : value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short", day: "2-digit", year: "numeric", timeZone: "Asia/Ho_Chi_Minh"
+  }).format(date).toUpperCase();
+}
+
+function getFilteredEssays() {
+  if (!searchQuery) return publishedEssays;
+  return publishedEssays.filter(essay => {
+    const searchable = [essay.title, essay.category, essay.description, essay.film, essay.tags]
+      .flat().join(" ").toLocaleLowerCase("vi");
+    return searchable.includes(searchQuery);
+  });
+}
+
+function renderEssayCard(essay) {
+  const title = escapeHTML(essay.title || "Untitled essay");
+  const image = escapeHTML(essay.image || "");
+  const description = escapeHTML(essay.description || "");
+  const category = escapeHTML(essay.category || "FILM CRITICISM");
+  const date = escapeHTML(formatDate(essay.date || essay.publishedAt));
+  const readTime = escapeHTML(essay.readTime || "");
+  const href = escapeHTML(essay.href || "#");
+
+  return `
+    <article class="essay-card">
+      <a class="essay-thumb" href="${href}" tabindex="-1" aria-hidden="true"><img src="${image}" alt="${title}" loading="lazy"></a>
+      <div class="essay-copy">
+        <p class="essay-category">${category}</p>
+        <h2 class="essay-title"><a href="${href}">${title}</a></h2>
+        <p class="essay-description">${description}</p>
+        <p class="essay-meta">${date}${date && readTime ? " &nbsp;·&nbsp; " : ""}${readTime ? readTime + " MIN READ" : ""}</p>
+      </div>
+      <a class="essay-action" href="${href}">READ ESSAY&nbsp; →</a>
+    </article>`;
+}
+
+function renderPagination(totalPages) {
+  pageButtons.innerHTML = "";
+  const pagination = document.getElementById("pagination");
+
+  if (totalPages <= 1) {
+    pagination.hidden = true;
+    return;
+  }
+  pagination.hidden = false;
+
+  const previous = document.createElement("button");
+  previous.className = "page-button";
+  previous.type = "button";
+  previous.textContent = "‹";
+  previous.setAttribute("aria-label", "Trang trước");
+  previous.disabled = currentPage === 1;
+  previous.addEventListener("click", () => goToPage(currentPage - 1));
+  pageButtons.append(previous);
+
+  const pages = [];
+  if (totalPages <= 5) {
+    for (let page = 1; page <= totalPages; page++) pages.push(page);
+  } else {
+    pages.push(1);
+    if (currentPage > 3) pages.push("…");
+    for (let page = Math.max(2, currentPage - 1); page <= Math.min(totalPages - 1, currentPage + 1); page++) pages.push(page);
+    if (currentPage < totalPages - 2) pages.push("…");
+    pages.push(totalPages);
+  }
+
+  pages.forEach(page => {
+    if (page === "…") {
+      const ellipsis = document.createElement("span");
+      ellipsis.className = "page-ellipsis";
+      ellipsis.textContent = "…";
+      pageButtons.append(ellipsis);
+      return;
+    }
+    const button = document.createElement("button");
+    button.className = "page-button";
+    button.type = "button";
+    button.textContent = String(page).padStart(2, "0");
+    if (page === currentPage) button.setAttribute("aria-current", "page");
+    button.addEventListener("click", () => goToPage(page));
+    pageButtons.append(button);
+  });
+
+  const next = document.createElement("button");
+  next.className = "page-button";
+  next.type = "button";
+  next.textContent = "›";
+  next.setAttribute("aria-label", "Trang tiếp theo");
+  next.disabled = currentPage === totalPages;
+  next.addEventListener("click", () => goToPage(currentPage + 1));
+  pageButtons.append(next);
+}
+
+function goToPage(page) {
+  const totalPages = Math.max(1, Math.ceil(getFilteredEssays().length / ESSAYS_PER_PAGE));
+  currentPage = Math.min(Math.max(1, page), totalPages);
+  renderEssays();
+  document.querySelector(".essay-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderEssays() {
+  const filtered = getFilteredEssays();
+  const totalPages = Math.ceil(filtered.length / ESSAYS_PER_PAGE);
+  currentPage = Math.min(currentPage, Math.max(1, totalPages));
+  const visible = filtered.slice((currentPage - 1) * ESSAYS_PER_PAGE, currentPage * ESSAYS_PER_PAGE);
+
+  pageLabel.textContent = String(currentPage).padStart(2, "0");
+  essayCount.textContent = `${filtered.length} ${searchQuery ? "MATCHING" : "PUBLISHED"} ENTRIES`;
+
+  if (!visible.length) {
+    essayList.innerHTML = `<div class="empty-state">${searchQuery
+      ? "NO MATCHING ESSAYS — Không tìm thấy bài viết phù hợp."
+      : "NO PUBLISHED ESSAYS YET — Các bài phê bình đã xuất bản sẽ xuất hiện tại đây."}</div>`;
+  } else {
+    essayList.innerHTML = visible.map(renderEssayCard).join("");
+    essayList.querySelectorAll(".essay-thumb img").forEach(image => {
+      image.addEventListener("error", () => { image.style.opacity = "0"; }, { once: true });
+    });
+  }
+  renderPagination(totalPages);
+}
+
+async function loadEssays() {
+  try {
+    const response = await fetch(ESSAYS_DATA_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Không tìm thấy essays/content.json (HTTP ${response.status}).`);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Dữ liệu essays/content.json phải là một mảng JSON.");
+
+    publishedEssays = data
+      .filter(essay => essay && essay.status === "published")
+      .sort((a, b) => new Date(b.date || b.publishedAt || 0) - new Date(a.date || a.publishedAt || 0));
+
+    entryCount.textContent = String(publishedEssays.length).padStart(3, "0");
+    renderEssays();
+  } catch (error) {
+    essayList.innerHTML = `<div class="empty-state">ARCHIVE CONNECTION ERROR<br>${escapeHTML(error.message)}<br><br>Hãy kiểm tra file essays/content.json và cấu trúc JSON.</div>`;
+    essayCount.textContent = "ARCHIVE OFFLINE";
+    entryCount.textContent = "000";
+    document.getElementById("pagination").hidden = true;
+  }
+}
+
+searchInput.addEventListener("input", () => {
+  searchQuery = searchInput.value.trim().toLocaleLowerCase("vi");
+  currentPage = 1;
+  renderEssays();
+});
+
+clearSearch.addEventListener("click", () => {
+  searchInput.value = "";
+  searchQuery = "";
+  currentPage = 1;
+  renderEssays();
+  searchInput.focus();
+});
+
+/* Live clock: Vietnam time, UTC+7. */
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clockTime").textContent = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+  }).format(now);
+  document.getElementById("clockDate").textContent = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Ho_Chi_Minh", weekday: "short", month: "short", day: "2-digit", year: "numeric"
+  }).format(now).toUpperCase();
+}
+
+function updateSyncTimer() {
+  const now = new Date();
+  const total = 22 * 60 + (60 - now.getSeconds());
+  const values = [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60];
+  document.getElementById("syncTimer").textContent = values.map(value => String(value).padStart(2, "0")).join(":");
+}
+
+/* Matrix-style falling code canvas. */
+function startMatrix() {
+  const canvas = document.getElementById("matrixCanvas");
+  const context = canvas.getContext("2d");
+  if (!context) return;
+
+  const characters = "アカサタナハマヤラワ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const fontSize = 10;
+  let columns = [];
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let lastFrame = 0;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.floor(width * ratio);
+    canvas.height = Math.floor(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    columns = Array.from({ length: Math.max(1, Math.floor(width / fontSize)) }, () => Math.random() * (height / fontSize));
+  }
+
+  function draw(timestamp) {
+    frame = requestAnimationFrame(draw);
+    if (timestamp - lastFrame < 65) return;
+    lastFrame = timestamp;
+    context.fillStyle = "rgba(4, 12, 25, .12)";
+    context.fillRect(0, 0, width, height);
+    context.font = `${fontSize}px DM Mono, monospace`;
+
+    columns.forEach((position, index) => {
+      const character = characters.charAt(Math.floor(Math.random() * characters.length));
+      context.fillStyle = Math.random() > .94 ? "#ff55ce" : "#16dcae";
+      context.fillText(character, index * fontSize, position * fontSize);
+      columns[index] = position * fontSize > height && Math.random() > .975 ? 0 : position + .7 + Math.random() * .45;
+    });
+  }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) frame = requestAnimationFrame(draw);
+  else {
+    context.fillStyle = "#071426";
+    context.fillRect(0, 0, width, height);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(frame);
+    else if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      lastFrame = 0;
+      frame = requestAnimationFrame(draw);
+    }
+  });
+}
+
+updateClock();
+updateSyncTimer();
+window.setInterval(updateClock, 1000);
+window.setInterval(updateSyncTimer, 1000);
+startMatrix();
+loadEssays();
+</script>
+</body>
+</html>
