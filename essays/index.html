@@ -14,7 +14,7 @@
 <style>
 :root {
   --bg: #080b18;
-  --panel: #0d1427;
+  --panel: rgba(13, 20, 39, .78);
   --ink: #edf5ff;
   --muted: #9aa9c2;
   --line: rgba(111, 218, 255, .42);
@@ -45,6 +45,18 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+/* Matrix là lớp nền toàn màn hình, nằm dưới tất cả nội dung. */
+#matrixBackground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .34;
+  pointer-events: none;
 }
 
 body::before {
@@ -339,87 +351,37 @@ button, input { font: inherit; }
 .search-link:focus-within { border-color: var(--pink); }
 
 /* -------------------------------------------------------
-   ESSAYS PAGE — MATRIX SIDE COLUMNS
+   ESSAYS PAGE — CENTRAL CONTENT
 ------------------------------------------------------- */
 
 .essays-stage {
   width: 100%;
-  min-height: 760px;
   margin-top: 22px;
-  display: grid;
-  grid-template-columns: minmax(105px, 1fr) minmax(0, 900px) minmax(105px, 1fr);
-  gap: clamp(12px, 2vw, 28px);
-  align-items: stretch;
   position: relative;
 }
 
-.matrix-rail {
-  min-height: 100%;
-  height: 100%;
-  overflow: hidden;
-  position: relative;
-  border: 1px solid rgba(100,234,255,.13);
-  background:
-    linear-gradient(180deg, rgba(5,14,25,.22), rgba(4,10,20,.7)),
-    rgba(3,9,19,.3);
-  box-shadow: inset 0 0 25px rgba(0,230,255,.035);
-}
-
-.matrix-rail::before,
-.matrix-rail::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, var(--cyan), transparent);
-  opacity: .42;
-}
-
-.matrix-rail::before { left: 0; }
-.matrix-rail::after { right: 0; }
-
-.matrix-rail canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: .8;
-}
-
-.matrix-label {
-  position: absolute;
-  left: 50%;
-  bottom: 13px;
-  z-index: 2;
-  color: rgba(100,234,255,.55);
-  font: 8px var(--mono);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-  transform: translateX(-50%) rotate(180deg);
-  text-shadow: 0 0 8px rgba(100,234,255,.45);
+.essays-center {
+  width: min(100%, 1100px);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 12px 0 40px;
 }
 
 /* -------------------------------------------------------
-   CLOCK AND EDGERUNNER TITLE
+   COMPACT CLOCK AND EDGERUNNER TITLE
 ------------------------------------------------------- */
-
-.essays-center {
-  min-width: 0;
-  padding: 20px 0 40px;
-}
 
 .terminal-heading {
   position: relative;
   overflow: hidden;
-  padding: 22px 20px 25px;
+  padding: 15px 20px 17px;
   border: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(0,208,255,.10), transparent 62%),
-    linear-gradient(180deg, rgba(11,19,39,.97), rgba(7,12,27,.96));
+    radial-gradient(ellipse at 50% 0%, rgba(0,208,255,.075), transparent 62%),
+    linear-gradient(180deg, rgba(11,19,39,.76), rgba(7,12,27,.78));
   text-align: center;
-  box-shadow: 0 0 22px rgba(100,234,255,.07);
+  box-shadow: 0 0 22px rgba(100,234,255,.045);
+  backdrop-filter: blur(3px);
 }
 
 .terminal-heading::before,
@@ -429,7 +391,7 @@ button, input { font: inherit; }
   top: 0;
   bottom: 0;
   width: 2px;
-  opacity: .9;
+  opacity: .72;
   background: linear-gradient(180deg, transparent, var(--pink), transparent);
 }
 
@@ -437,47 +399,46 @@ button, input { font: inherit; }
 .terminal-heading::after { right: 8px; }
 
 .clock-kicker {
-  margin: 0 0 8px;
+  margin: 0 0 5px;
   color: var(--cyan);
-  font: 10px/1.5 var(--mono);
-  letter-spacing: .18em;
+  font: 9px/1.5 var(--mono);
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
 .digital-clock {
   margin: 0;
   color: #e9fbff;
-  font: 500 clamp(42px, 7vw, 76px)/1 var(--mono);
-  letter-spacing: .055em;
+  font: 500 clamp(29px, 4vw, 48px)/1 var(--mono);
+  letter-spacing: .045em;
   text-shadow:
-    0 0 7px rgba(100,234,255,.85),
-    0 0 22px rgba(100,234,255,.45),
-    0 0 42px rgba(100,234,255,.2);
+    0 0 7px rgba(100,234,255,.72),
+    0 0 18px rgba(100,234,255,.34);
   font-variant-numeric: tabular-nums;
 }
 
 .clock-date {
-  margin: 9px 0 0;
+  margin: 6px 0 0;
   color: #a8c4d9;
-  font: 9px/1.5 var(--mono);
-  letter-spacing: .13em;
+  font: 8px/1.5 var(--mono);
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
 .clock-separator {
-  width: 76px;
+  width: 58px;
   height: 1px;
-  margin: 17px auto 14px;
+  margin: 11px auto 9px;
   background: linear-gradient(90deg, transparent, var(--pink), var(--cyan), transparent);
-  box-shadow: 0 0 10px rgba(255,85,206,.5);
+  box-shadow: 0 0 8px rgba(255,85,206,.38);
 }
 
 .edgerunner-title {
   margin: 0;
   color: #f5f7ff;
-  font: italic 600 clamp(35px, 6vw, 68px)/1.05 var(--serif);
+  font: italic 600 clamp(27px, 3.8vw, 46px)/1.05 var(--serif);
   letter-spacing: -.045em;
-  text-shadow: 0 0 20px rgba(255,85,206,.16);
+  text-shadow: 0 0 16px rgba(255,85,206,.13);
 }
 
 .edgerunner-title span {
@@ -486,10 +447,10 @@ button, input { font: inherit; }
 }
 
 .essays-index {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   color: var(--muted);
-  font: 9px var(--mono);
-  letter-spacing: .16em;
+  font: 8px var(--mono);
+  letter-spacing: .14em;
   text-transform: uppercase;
 }
 
@@ -498,10 +459,11 @@ button, input { font: inherit; }
 ------------------------------------------------------- */
 
 .essay-section {
-  margin-top: 22px;
+  margin-top: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, rgba(13,20,39,.94), rgba(8,13,28,.96));
-  box-shadow: 0 0 18px rgba(100,234,255,.055);
+  background: linear-gradient(145deg, rgba(13,20,39,.78), rgba(8,13,28,.82));
+  box-shadow: 0 0 18px rgba(100,234,255,.045);
+  backdrop-filter: blur(3px);
 }
 
 .essay-section-heading {
@@ -528,9 +490,7 @@ button, input { font: inherit; }
   letter-spacing: .1em;
 }
 
-.essay-list {
-  padding: 8px 14px;
-}
+.essay-list { padding: 8px 14px; }
 
 .essay-card {
   min-width: 0;
@@ -740,10 +700,7 @@ footer {
 @media (max-width: 1100px) {
   .masthead { grid-template-columns: .9fr 1.1fr; }
   .masthead-info { display: none; }
-  .essays-stage {
-    grid-template-columns: minmax(65px, .55fr) minmax(0, 900px) minmax(65px, .55fr);
-    gap: 12px;
-  }
+  .essays-center { width: min(100%, 1000px); }
 }
 
 @media (max-width: 760px) {
@@ -767,21 +724,15 @@ footer {
     width: 100%;
     margin: 8px 0 0;
   }
-  .essays-stage {
-    grid-template-columns: 28px minmax(0,1fr) 28px;
-    gap: 7px;
-    margin-top: 14px;
-    min-height: 700px;
-  }
-  .essays-center { padding-top: 8px; }
-  .matrix-rail { opacity: .72; }
-  .terminal-heading { padding: 20px 9px 22px; }
+  .essays-stage { margin-top: 14px; }
+  .essays-center { padding-top: 5px; }
+  .terminal-heading { padding: 14px 9px 15px; }
   .clock-kicker { font-size: 8px; letter-spacing: .1em; }
-  .digital-clock { font-size: clamp(30px, 8vw, 48px); }
+  .digital-clock { font-size: clamp(27px, 6vw, 38px); }
   .clock-date { font-size: 7px; }
-  .edgerunner-title { font-size: clamp(25px, 7vw, 42px); }
+  .edgerunner-title { font-size: clamp(24px, 6vw, 34px); }
   .essays-index { font-size: 7px; }
-  .essay-section { margin-top: 14px; }
+  .essay-section { margin-top: 12px; }
   .essay-list { padding: 5px 8px; }
   .essay-card {
     grid-template-columns: 94px minmax(0,1fr) 15px;
@@ -800,7 +751,6 @@ footer {
 
 @media (max-width: 420px) {
   .nav-links a { padding: 0 9px; font-size: 8px; }
-  .essays-stage { grid-template-columns: 19px minmax(0,1fr) 19px; gap: 5px; }
   .essay-card {
     grid-template-columns: 78px minmax(0,1fr) 12px;
     gap: 8px;
@@ -813,6 +763,7 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  #matrixBackground { display: none; }
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
@@ -823,6 +774,8 @@ footer {
 </head>
 
 <body>
+<canvas id="matrixBackground" aria-hidden="true"></canvas>
+
 <div class="shell">
 
   <div class="window-bar">
@@ -880,12 +833,6 @@ footer {
 
   <main>
     <div class="essays-stage">
-
-      <aside class="matrix-rail" aria-hidden="true">
-        <canvas id="matrixLeft"></canvas>
-        <span class="matrix-label">orient.bakureever</span>
-      </aside>
-
       <div class="essays-center">
 
         <header class="terminal-heading">
@@ -914,12 +861,6 @@ footer {
         </section>
 
       </div>
-
-      <aside class="matrix-rail" aria-hidden="true">
-        <canvas id="matrixRight"></canvas>
-        <span class="matrix-label">quoc manh</span>
-      </aside>
-
     </div>
   </main>
 
@@ -932,27 +873,16 @@ footer {
 
 <script>
 /* -------------------------------------------------------
-   ESSAY DATA
+   ESSAY DATA — LOAD FROM essays/content.json
    Chỉ bài có status: "published" mới xuất hiện.
    Mỗi trang hiển thị tối đa 6 bài.
-   Thay href bằng đường dẫn bài viết thực tế.
+
+   Đường dẫn trong content.json tính từ essays/index.html:
+   thumbnail: "images/ten-anh.jpg"
+   href:      "articles/ten-bai-viet.html"
 ------------------------------------------------------- */
 
-const essays = [
-  /*
-  {
-    title: "Tên bài phê bình điện ảnh",
-    description: "Tóm tắt ngắn nội dung bài viết.",
-    category: "FILM CRITICISM",
-    film: "Tên phim (Năm)",
-    readingTime: "12 MIN READ",
-    date: "2026.12.08",
-    image: "../images-essays/ten-anh-bia.jpg",
-    href: "ten-bai-viet.html",
-    status: "published"
-  }
-  */
-];
+let essays = [];
 
 /* -------------------------------------------------------
    DIGITAL CLOCK — VIETNAM TIME
@@ -985,72 +915,76 @@ updateClock();
 window.setInterval(updateClock, 1000);
 
 /* -------------------------------------------------------
-   MATRIX RAIN
+   FULL-PAGE MATRIX RAIN
 ------------------------------------------------------- */
 
-function startMatrixRain(canvasId, seedOffset) {
-  const canvas = document.getElementById(canvasId);
+function startMatrixRain() {
+  const canvas = document.getElementById("matrixBackground");
   const context = canvas.getContext("2d");
+
+  if (!context) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotion.matches) return;
 
   const glyphs = (
     "01アイウエオカキクケコサシスセソタチツテトナニヌネノ" +
     "orient.bakureever edgerunner.2049 quoc manh"
   ).split("");
 
+  const fontSize = 13;
   let columns = [];
-  let fontSize = 12;
+  let pixelRatio = 1;
   let animationFrame = null;
   let lastFrame = 0;
 
   function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = Math.max(1, Math.floor(rect.width * pixelRatio));
-    canvas.height = Math.max(1, Math.floor(rect.height * pixelRatio));
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(window.innerWidth * pixelRatio));
+    canvas.height = Math.max(1, Math.floor(window.innerHeight * pixelRatio));
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
 
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-    const columnCount = Math.max(1, Math.floor(rect.width / fontSize));
+    const columnCount = Math.ceil(window.innerWidth / fontSize);
     columns = Array.from({ length: columnCount }, (_, index) => {
-      return ((index * 17 + seedOffset * 13) % 35) - 35;
+      return -Math.floor(Math.random() * (window.innerHeight / fontSize));
     });
   }
 
   function draw(timestamp) {
-    if (timestamp - lastFrame < 58) {
+    if (timestamp - lastFrame < 65) {
       animationFrame = requestAnimationFrame(draw);
       return;
     }
 
     lastFrame = timestamp;
 
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
 
-    context.fillStyle = "rgba(4, 10, 20, 0.105)";
+    context.fillStyle = "rgba(4, 9, 19, 0.13)";
     context.fillRect(0, 0, width, height);
-
     context.font = fontSize + "px monospace";
     context.textBaseline = "top";
 
     columns.forEach((y, index) => {
       const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
       const x = index * fontSize;
+      const bright = Math.random() > 0.985;
 
-      const bright = Math.random() > 0.975;
       context.fillStyle = bright
-        ? "rgba(255, 85, 206, 0.95)"
-        : "rgba(100, 234, 150, 0.72)";
-
-      context.shadowBlur = bright ? 10 : 5;
+        ? "rgba(255, 85, 206, 0.82)"
+        : "rgba(77, 224, 145, 0.55)";
+      context.shadowBlur = bright ? 9 : 4;
       context.shadowColor = bright ? "#ff55ce" : "#42ff9b";
       context.fillText(glyph, x, y * fontSize);
 
       if (y * fontSize > height && Math.random() > 0.975) {
-        columns[index] = 0;
+        columns[index] = -Math.floor(Math.random() * 18);
       } else {
-        columns[index] += 1;
+        columns[index] += Math.random() > 0.985 ? 2 : 1;
       }
     });
 
@@ -1067,10 +1001,19 @@ function startMatrixRain(canvasId, seedOffset) {
     lastFrame = 0;
     animationFrame = requestAnimationFrame(draw);
   });
+
+  reducedMotion.addEventListener?.("change", event => {
+    if (event.matches) {
+      cancelAnimationFrame(animationFrame);
+      context.clearRect(0, 0, canvas.width, canvas.height);
+    } else {
+      resizeCanvas();
+      animationFrame = requestAnimationFrame(draw);
+    }
+  });
 }
 
-startMatrixRain("matrixLeft", 1);
-startMatrixRain("matrixRight", 2);
+startMatrixRain();
 
 /* -------------------------------------------------------
    ESSAY LIST AND PAGINATION
@@ -1087,6 +1030,37 @@ const clearSearch = document.getElementById("clearSearch");
 let currentPage = 1;
 let searchQuery = "";
 
+async function loadEssays() {
+  try {
+    const response = await fetch("./content.json", { cache: "no-cache" });
+
+    if (!response.ok) {
+      throw new Error("Unable to load content.json: HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("content.json must contain a JSON array.");
+    }
+
+    essays = data;
+    renderEssays();
+  } catch (error) {
+    console.error("ESSAYS ARCHIVE ERROR:", error);
+    essayList.innerHTML = "";
+
+    const errorState = document.createElement("div");
+    errorState.className = "empty-state";
+    errorState.textContent = "ARCHIVE CONNECTION ERROR. CHECK essays/content.json.";
+    essayList.append(errorState);
+
+    essayCounter.textContent = "00 RECORDS";
+    pageStatus.textContent = "ARCHIVE OFFLINE";
+    pageButtons.innerHTML = "";
+  }
+}
+
 function getPublishedEssays() {
   return essays.filter(essay => essay.status === "published");
 }
@@ -1102,9 +1076,12 @@ function getFilteredEssays() {
     const searchableText = [
       essay.title,
       essay.description,
+      essay.subtitle,
       essay.category,
       essay.film,
-      essay.date
+      essay.year,
+      essay.date,
+      essay.readingTime
     ].filter(Boolean).join(" ").toLocaleLowerCase("vi");
 
     return searchableText.includes(searchQuery);
@@ -1120,16 +1097,19 @@ function createEssayCard(essay) {
   thumb.className = "essay-thumb";
 
   const image = document.createElement("img");
-  image.src = essay.image || "";
+  image.src = essay.thumbnail || essay.image || "";
   image.alt = essay.title || "Essay cover";
   image.loading = "lazy";
+  image.decoding = "async";
   image.onerror = () => {
     thumb.style.background =
       "linear-gradient(135deg, rgba(100,234,255,.12), rgba(255,85,206,.12))";
     image.style.display = "none";
   };
 
-  thumb.append(image);
+  if (image.src) {
+    thumb.append(image);
+  }
 
   const copy = document.createElement("div");
   copy.className = "essay-copy";
@@ -1144,12 +1124,16 @@ function createEssayCard(essay) {
 
   const description = document.createElement("p");
   description.className = "essay-description";
-  description.textContent = essay.description || "";
+  description.textContent = essay.subtitle || essay.description || "";
+
+  const filmLabel = essay.year
+    ? [essay.film, "(" + essay.year + ")"].filter(Boolean).join(" ")
+    : essay.film;
 
   const meta = document.createElement("p");
   meta.className = "essay-meta";
   meta.textContent = [
-    essay.film,
+    filmLabel,
     essay.date,
     essay.readingTime
   ].filter(Boolean).join("  /  ");
@@ -1268,7 +1252,7 @@ clearSearch.addEventListener("click", () => {
   searchInput.focus();
 });
 
-renderEssays();
+loadEssays();
 </script>
 </body>
 </html>
