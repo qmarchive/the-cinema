@@ -1,1 +1,42 @@
 
+[
+  {
+    "id": "001",
+    "title": "The Loneliness of Lost in Translation",
+    "subtitle": "Một thành phố xa lạ và những con người không thể kết nối.",
+    "category": "FILM CRITICISM",
+    "film": "Lost in Translation",
+    "year": 2003,
+    "date": "2026-12-08",
+    "readingTime": "12 MIN READ",
+    "thumbnail": "essays/images/lost-in-translation-01.jpg",
+    "href": "essays/articles/lost-in-translation.html",
+    "status": "published"
+  },
+  {
+    "id": "002",
+    "title": "Memory, Time and Blade Runner 2049",
+    "subtitle": "Ký ức có thể định nghĩa bản chất con người?",
+    "category": "FILM CRITICISM",
+    "film": "Blade Runner 2049",
+    "year": 2017,
+    "date": "2026-12-09",
+    "readingTime": "15 MIN READ",
+    "thumbnail": "essays/images/blade-runner-01.jpg",
+    "href": "essays/articles/blade-runner-2049.html",
+    "status": "published"
+  },
+  {
+    "id": "003",
+    "title": "The World of Chungking Express",
+    "subtitle": "Những con người đi ngang qua nhau trong một thành phố.",
+    "category": "FILM CRITICISM",
+    "film": "Chungking Express",
+    "year": 1994,
+    "date": "2026-12-10",
+    "readingTime": "10 MIN READ",
+    "thumbnail": "essays/images/chungking-express-01.jpg",
+    "href": "essays/articles/chungking-express.html",
+    "status": "draft"
+  }
+]
